@@ -2,7 +2,7 @@
 
 This repository documents my journey of learning **Playwright test automation** using TypeScript.
 
-The goal is to develop practical automation testing skills, starting with the fundamentals and gradually progressing toward more advanced testing scenarios.
+Throughout this journey, I use **[SauceDemo](https://www.saucedemo.com/)**, a demo e-commerce application, as my primary practice environment for learning and implementing automated tests.
 
 ## Technologies & Tools
 
@@ -12,8 +12,21 @@ The goal is to develop practical automation testing skills, starting with the fu
 - Visual Studio Code
 - Git & GitHub
 
+## Practice Application
+
+**SauceDemo:** https://www.saucedemo.com/
+
+The application is used to practice automated testing scenarios such as:
+
+- User authentication
+- Product listing and selection
+- Shopping cart functionality
+- Checkout process
+- Form validation
+
 ## Learning Topics
 
+- [x] Playwright project setup
 - [ ] HTML fundamentals
 - [ ] Locators and selectors
 - [ ] Assertions
@@ -37,11 +50,11 @@ Playwright-Learning/
 
 ## Practical Projects
 
-As I progress, this repository will include practical automation testing projects demonstrating the concepts and techniques I've learned.
+As I progress, this repository will include practical automation tests built around SauceDemo, demonstrating the concepts and techniques I learn.
 
 ## Purpose
 
-To build a solid foundation in test automation and develop portfolio-ready projects using Playwright and TypeScript.
+To build a solid foundation in test automation, gain hands-on experience with Playwright and TypeScript, and develop practical projects for my QA portfolio.
 
 ---
 
