@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('Login page elements is visible and login button is enabled', async ({ page }) => {
+test('User can log in successfully', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
