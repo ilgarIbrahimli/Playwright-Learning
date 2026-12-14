@@ -13,5 +13,7 @@ test('Login page elements is visible and login button is enabled', async ({ page
     await page.locator('[data-test="password"]').fill('secret_sauce');
 
     await expect(page.locator('[data-test="login-button"]')).toBeEnabled();
+    await page.locator('[data-test="login-button"]').click();
+    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
 
 })
