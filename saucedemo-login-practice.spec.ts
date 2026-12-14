@@ -14,7 +14,21 @@ test('User can log in successfully', async ({ page }) => {
 
     await expect(page.locator('[data-test="login-button"]')).toBeEnabled();
     await page.locator('[data-test="login-button"]').click();
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
+    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
     // await expect(page).toHaveURL(/inventory.html/); alternative regex solution
+
+})
+
+test('User cannot log in with invalid credentials', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');
+
+    await page.locator('[data-test="username"]').fill('wrong_username');
+    await page.locator('[data-test="password"]').fill('wrong_password');
+
+    await page.locator('[data-test="login-button"]').click();
+
+    await expect(page.locator('[data-test="error"]')).toBeVisible();
+    await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username and password do not match any user in this service');
 
 })
