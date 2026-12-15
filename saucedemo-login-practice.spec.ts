@@ -67,7 +67,7 @@ test('Verify login with empty password', async ({ page }) => {
 
 })
 
-test('Verify login using Enter key', async ({ page }) =>{
+test('Verify login using Enter key', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
