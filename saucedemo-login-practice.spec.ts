@@ -17,7 +17,9 @@ test('Verify login with valid credentials', async ({ page }) => {
     await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
     // await expect(page).toHaveURL(/inventory.html/); alternative regex solution
 
-})
+});
+
+
 
 test('Verify login with invalid credentials', async ({ page }) => {
 
@@ -31,7 +33,9 @@ test('Verify login with invalid credentials', async ({ page }) => {
     await expect(page.locator('[data-test="error"]')).toBeVisible();
     await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username and password do not match any user in this service');
 
-})
+});
+
+
 
 test('Verify login with empty username', async ({ page }) => {
 
@@ -48,7 +52,9 @@ test('Verify login with empty username', async ({ page }) => {
     await expect(page.locator('[data-test="error"]')).toBeVisible();
     await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username is required');
 
-})
+});
+
+
 
 test('Verify login with empty password', async ({ page }) => {
 
@@ -65,7 +71,9 @@ test('Verify login with empty password', async ({ page }) => {
     await expect(page.locator('[data-test="error"]')).toBeVisible();
     await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Password is required');
 
-})
+});
+
+
 
 test('Verify login using Enter key', async ({ page }) => {
 
@@ -78,4 +86,19 @@ test('Verify login using Enter key', async ({ page }) => {
 
     await expect(page).toHaveURL(/inventory.html/);
 
-})
+});
+
+
+
+test('Verify login with pressing keys for required fields', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');  // Navigates to intended URL
+
+    await page.locator('[data-test="username"]').pressSequentially('standard_user');  // Locates username field and fills the field using keyboard keys
+    await page.locator('[data-test="password"]').pressSequentially('secret_sauce');  // Locates password field and fills the field using keyboard keys
+
+    await page.locator('[data-test="login-button"]').click();  // Locates login button and clicks 
+
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain inventory.html
+
+});
