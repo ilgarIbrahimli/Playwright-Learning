@@ -66,3 +66,16 @@ test('Verify login with empty password', async ({ page }) => {
     await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Password is required');
 
 })
+
+test('Verify login using Enter key', async ({ page }) =>{
+
+    await page.goto('https://www.saucedemo.com/');
+
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+
+    await page.locator('[data-test="password"]').press('Enter');
+
+    await expect(page).toHaveURL(/inventory.html/);
+
+})
