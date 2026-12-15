@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('User can log in successfully with valid credentials', async ({ page }) => {
+test('Verify login with valid credentials', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
@@ -19,7 +19,7 @@ test('User can log in successfully with valid credentials', async ({ page }) => 
 
 })
 
-test('User cannot log in with invalid credentials', async ({ page }) => {
+test('Verify login with invalid credentials', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
@@ -33,17 +33,36 @@ test('User cannot log in with invalid credentials', async ({ page }) => {
 
 })
 
-test('User cannot login with empty fields', async ({ page }) => {
+test('Verify login with empty username', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
-    /* To make sure the fields are empty we can fill them with empty strings or we can left them untouched means they are empty too:
-    await page.locator('[data-test="username"]').fill('');
-    await page.locator('[data-test="password"]').fill('');
-    */
+    // To make sure the username field is empty we use toHaveValue having empty string
+    await expect(page.locator('[data-test="username"]')).toHaveValue('');
+
+    await expect(page.locator('[data-test="password"]')).toHaveValue('');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    
     await page.locator('[data-test="login-button"]').click();
 
     await expect(page.locator('[data-test="error"]')).toBeVisible();
     await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username is required');
+
+})
+
+test('Verify login with empty password', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');
+
+    await expect(page.locator('[data-test="username"]')).toHaveValue('')
+    await page.locator('[data-test="username"]').fill('standard_user');
+
+    // To make sure the password field is empty we use toHaveValue having empty string
+    await expect(page.locator('[data-test="password"]')).toHaveValue('');
+    
+    await page.locator('[data-test="login-button"]').click();
+
+    await expect(page.locator('[data-test="error"]')).toBeVisible();
+    await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Password is required');
 
 })
