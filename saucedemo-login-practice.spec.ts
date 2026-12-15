@@ -32,3 +32,18 @@ test('User cannot log in with invalid credentials', async ({ page }) => {
     await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username and password do not match any user in this service');
 
 })
+
+test('User cannot login with empty fields', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');
+
+    /* To make sure the fields are empty we can fill them with empty strings or we can left them untouched means they are empty too:
+    await page.locator('[data-test="username"]').fill('');
+    await page.locator('[data-test="password"]').fill('');
+    */
+    await page.locator('[data-test="login-button"]').click();
+
+    await expect(page.locator('[data-test="error"]')).toBeVisible();
+    await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: Username is required');
+
+})
