@@ -121,3 +121,18 @@ test('Verify clear and refill the username field', async ({ page }) => {
     await expect(page.locator('[data-test="username"]')).toHaveValue('');  // Verifies the username field being empty
 
 });
+
+
+
+test('Verify keyboard navigation with Tab', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');  // Navigates to intended URL
+
+    await page.locator('[data-test="username"]').focus();  // Places the cursor inside the username input field
+    await page.locator('[data-test="username"]').press('Tab');  // Simulates pressing Tab key in the username field
+
+    await expect(page.locator('[data-test="password"]')).toBeFocused();  // Verifies the password field is now focused
+    await page.locator('[data-test="password"]').press('Tab');  // Simulates pressing Tab key in the password field
+    await expect(page.locator('[data-test="login-button"]')).toBeFocused();  // Verifies the Login button is now focused
+
+});
