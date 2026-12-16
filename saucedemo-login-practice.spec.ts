@@ -102,3 +102,22 @@ test('Verify login with pressing keys for required fields', async ({ page }) => 
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain inventory.html
 
 });
+
+
+
+test('Verify clear and refill the username field', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');  // Navigates to intended URL
+
+    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
+    await expect(page.locator('[data-test="username"]')).toHaveValue('standard_user');  // Verifies the username field holding the value of "standard_user" 
+
+    await page.locator('[data-test="username"]').clear();  // Clears the username field
+    await expect(page.locator('[data-test="username"]')).toHaveValue('');  // Verifies the username field being empty
+
+    await page.locator('[data-test="username"]').focus();  // Places the cursor inside username input field
+    await page.locator('[data-test="username"]').blur();  // Removes focus from username input field
+
+    await expect(page.locator('[data-test="username"]')).toHaveValue('');  // Verifies the username field being empty
+
+});
