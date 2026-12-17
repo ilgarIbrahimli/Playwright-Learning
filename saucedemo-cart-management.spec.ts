@@ -110,6 +110,6 @@ test('Verify the cart badge displays correct quantity after adding multiple prod
     await expect(page.locator('.shopping_cart_badge')).toContainText('3'); // Verifies the shopping cart badge contains 3
 
     // Verifies the button "Add to cart" has changed to "Remove" for exactly 3 buttons
-    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(3);  // Verifies the "Rename" button is visible for 3 times
+    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(3);  // Verifies the "Remove" button is visible for 3 times
 
 });
