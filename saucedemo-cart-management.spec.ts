@@ -116,7 +116,7 @@ test('Verify the cart badge displays correct quantity after adding multiple prod
 
 
 
-test('Verify removing one product from multiple products added', async ({ page }) => {
+test('Verify cart quantity decreases after removing one product', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
