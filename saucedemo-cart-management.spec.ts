@@ -147,3 +147,37 @@ test('Verify cart quantity decreases after removing one product', async ({ page 
     await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(2);  // Counts the number of buttons named "Remove" matches to 2
 
 });
+
+
+
+test('Verify individual products in the cart', async ({ page }) => {
+
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
+    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
+    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL contaning /inventory.html/
+
+    // Adds a product to shopping cart
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the third "Add to cart button" and clicks it. Again we use first()
+
+    // Continues checkout process
+    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+
+    // Verifies the user is on the correct page
+    await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
+
+    // Verify that exactly three cart items are displayed
+    await expect(page.locator('.cart_item')).toHaveCount(3);  // Counts the number of cart_item classes which the container for each product in the cart, and matches it to 3
+    
+    // Verify that each cart item has a product name for all 3 products
+    await expect(page.locator('.inventory_item_name')).toHaveCount(3);  // Counts the number of "inventory_item_name" classes which identifies the product names, and matches it to 3
+    
+});
