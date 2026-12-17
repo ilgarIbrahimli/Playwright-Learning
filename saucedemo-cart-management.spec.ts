@@ -79,7 +79,7 @@ test('Remove a product from the cart on the Products page', async ({ page }) => 
     await page.getByRole('button', { name: 'Remove' }).click();  // Locates the "Remove" button and click it
 
     // Verifies the cart badge is no longer visible
-    await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();  // Verifies the shopping cart dabge contains nothing
+    await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();  // Verifies the shopping cart badge contains nothing
 
     // Verifies the button has changed back to "Add to cart"
     await expect(page.getByRole('button', { name: 'Add to cart' }).first()).toBeVisible();
@@ -118,6 +118,32 @@ test('Verify the cart badge displays correct quantity after adding multiple prod
 
 test('Verify removing one product from multiple products added', async ({ page }) => {
 
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
 
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
+    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
+    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL contaning /inventory.html/
+
+    // Adds a product to shopping cart
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the third "Add to cart button" and clicks it. Again we use first()
+
+    // Verifies the cart badge displaying 3
+    await expect(page.locator('.shopping_cart_badge')).toContainText('3'); // Verifies the shopping cart badge contains 3
+
+    // Removes a product
+    await page.getByRole('button', { name: 'Remove' }).first().click();  // Locates the "Remove" button and click it
+
+    // Verifies the cart badge displaying 2
+    await expect(page.locator('.shopping_cart_badge')).toContainText('2'); // Verifies the shopping cart badge contains 2
+
+    // Verifies exactly 2 "Remove" buttons remain
+    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(2);  // Counts the number of buttons named "Remove" matches to 2
 
 });
