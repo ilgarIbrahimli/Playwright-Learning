@@ -23,7 +23,7 @@ test('Verify adding a product to the cart', async ({ page }) => {
 
 
 
-test('Remove a product from the cart after adding', async ({ page }) => {
+test('Remove a product from the cart after adding on cart page', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
@@ -54,5 +54,34 @@ test('Remove a product from the cart after adding', async ({ page }) => {
     // Verifies the cart badge not visible and displaying nothing
     await expect(page.locator('.cart_item')).toHaveCount(0);
     await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();  // Verifies the shopping cart dabge contains nothing
+
+});
+
+
+
+test('Remove a product from the cart after adding on Products(same) page', async ({ page }) => {
+
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
+    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
+    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL contaning /inventory.html/
+
+    // Adds a product to shopping cart
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+
+    // Removes a product
+    await page.getByRole('button', { name: 'Remove' }).click();  // Locates the "Remove" button and click it
+
+    // Verifies the cart badge is no longer visible
+    await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();  // Verifies the shopping cart dabge contains nothing
+
+    // Verifies the button has changed back to "Add to cart"
+    await expect(page.getByRole('button', { name: 'Add to cart' }).first()).toBeVisible();
 
 });
