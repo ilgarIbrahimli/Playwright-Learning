@@ -113,3 +113,11 @@ test('Verify the cart badge displays correct quantity after adding multiple prod
     await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(3);  // Verifies the "Remove" button is visible for 3 times
 
 });
+
+
+
+test('Verify removing one product from multiple products added', async ({ page }) => {
+
+
+
+});
