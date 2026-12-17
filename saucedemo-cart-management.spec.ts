@@ -59,7 +59,7 @@ test('Remove a product from the cart after adding on cart page', async ({ page }
 
 
 
-test('Remove a product from the cart after adding on Products(same) page', async ({ page }) => {
+test('Remove a product from the cart on the Products page', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
