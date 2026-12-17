@@ -103,8 +103,8 @@ test('Verify the cart badge displays correct name after adding multiple products
 
     // Adds a product to shopping cart
     await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
-    await page.getByRole('button', { name: 'Add to cart'}).nth(2).click();  // Locates the second "Add to cart button" and clicks it
-    await page.getByRole('button', { name: 'Add to cart'}).nth(3).click();  // Locates the third "Add to cart button" and clicks it
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the third "Add to cart button" and clicks it. Again we use first()
 
     // Verifies the cart badge displaying 3
     await expect(page.locator('.shopping_cart_badge')).toContainText('3'); // Verifies the shopping cart badge contains 3
