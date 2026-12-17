@@ -88,7 +88,7 @@ test('Remove a product from the cart on the Products page', async ({ page }) => 
 
 
 
-test('Verify the cart badge displays correct name after adding multiple products', async ({ page }) => {
+test('Verify the cart badge displays correct quantity after adding multiple products', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
