@@ -77,7 +77,7 @@ test('Verify checkout form validation with all fields empty', async ({ page }) =
 
 
 
-test('Verify checkout form validation with First Name field', async ({ page }) => {
+test('Verify checkout form validation with First Name filled', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
@@ -119,7 +119,7 @@ test('Verify checkout form validation with First Name field', async ({ page }) =
 
 
 
-test('Verify checkout form validation with Postal Code empty', async ({ page }) => {
+test('Verify checkout form validation with Postal Code left empty', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
@@ -157,5 +157,13 @@ test('Verify checkout form validation with Postal Code empty', async ({ page }) 
     // Verifies Error message is visible and contains specific text
     await expect(page.locator('[data-test="error"]')).toBeVisible();  // Checks for visibility
     await expect(page.locator('[data-test="error"]')).toContainText("Error: Postal Code is required");  // Checks for a required text
+
+});
+
+
+
+test('Verify successfull ckeckout', async ({ page }) => {
+
+    
 
 });
