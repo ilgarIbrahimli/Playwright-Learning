@@ -77,7 +77,7 @@ test('Verify checkout form validation with all fields empty', async ({ page }) =
 
 
 
-test('Verify checkout form validation with only First Name field filled', async ({ page }) => {
+test('Verify checkout form validation with First Name field', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
@@ -114,5 +114,13 @@ test('Verify checkout form validation with only First Name field filled', async 
     // Verifies Error message is visible anc contains specific text
     await expect(page.locator('[data-test="error"]')).toBeVisible();  // Checks for visibility
     await expect(page.locator('[data-test="error"]')).toContainText("Error: Last Name is required");  // Checks for a required text
+
+});
+
+
+
+test('Verify checkout form validation with Postal Code', async ({ page }) => {
+
+    
 
 });
