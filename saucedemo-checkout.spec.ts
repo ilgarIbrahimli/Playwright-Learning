@@ -261,3 +261,11 @@ test('Verify checkout overview details', async ({ page }) => {
     await expect(page.locator('[data-test="total-label"]')).toContainText('$43.18');  // Checks item total to be "$43.18"
 
 });
+
+
+
+test('Verify successful order completion', async ({ page }) => {
+
+    
+
+});
