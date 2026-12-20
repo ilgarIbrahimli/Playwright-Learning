@@ -253,6 +253,9 @@ test('Verify checkout overview details', async ({ page }) => {
     await expect(page.locator('.inventory_item_name').nth(0)).toHaveText('Sauce Labs Backpack');
     await expect(page.locator('.inventory_item_name').nth(1)).toHaveText('Sauce Labs Bike Light');
 
+    // Verifies the number of products
+    await expect(page.locator('.cart_item')).toHaveCount(2);  // Checks the number of products to be 2
+
     // Verifies the item total and total price
     await expect(page.locator('[data-test="subtotal-label"]')).toContainText('$39.98');  // Checks item total to be "$39.98"
     await expect(page.locator('[data-test="total-label"]')).toContainText('$43.18');  // Checks item total to be "$43.18"
