@@ -241,7 +241,7 @@ test('Verify checkout overview details', async ({ page }) => {
     // Fills all fields "First Name" and "Last Name", "Postal Code"
     await page.locator('[data-test="firstName"]').fill('John');  // Fills "John" in the "First Name" field
     await page.locator('[data-test="lastName"]').fill('Smith');  // Fills "Smith" in the "Last Name" field
-    await page.locator('[data-test="postalCode"]').fill('AZ1000');  // Fills "AZ1000" in the "Last Name" field
+    await page.locator('[data-test="postalCode"]').fill('AZ1000');  // Fills "AZ1000" in the "Postal Code" field
 
     // Clicks on the "Continue" button
     await page.getByRole('button', { name: 'Continue' }).click();  // Locates the "Continue" button and clicks it
