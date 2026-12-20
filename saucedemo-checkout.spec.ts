@@ -162,7 +162,7 @@ test('Verify checkout form validation with Postal Code left empty', async ({ pag
 
 
 
-test('Verify successfull ckeckout', async ({ page }) => {
+test('Verify successfull checkout', async ({ page }) => {
 
     // Navigates to intended URL
     await page.goto('https://www.saucedemo.com/');
@@ -202,6 +202,7 @@ test('Verify successfull ckeckout', async ({ page }) => {
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/checkout-step-two.html/);  // Checks the URL to contain "checkout-step-two.html" 
 
-    
+    // Verify that exactly 2 cart items are displayed
+    await expect(page.locator('.cart_item')).toHaveCount(2);  // Counts the number of cart_item classes which the container for each product in the cart, and matches it to 3
 
 });
