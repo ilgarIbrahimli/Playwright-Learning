@@ -67,10 +67,52 @@ test('Verify checkout form validation with all fields empty', async ({ page }) =
     await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
 
     // Clicks on the "Continue" button
-    await page.getByRole('button', { name: 'Continue'}).click();  // Locates the "Continue" button and clicks it
+    await page.getByRole('button', { name: 'Continue' }).click();  // Locates the "Continue" button and clicks it
 
     // Verifies Error message is visible anc contains specific text
     await expect(page.locator('[data-test="error"]')).toBeVisible();  // Checks for visibility
     await expect(page.locator('[data-test="error"]')).toContainText("Error: First Name is required");  // Checks for a required text
+
+});
+
+
+
+test('Verify checkout form validation with only First Name field filled', async ({ page }) => {
+
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
+    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
+    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+
+    // Adds a product to the shopping cart
+    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+
+    // Opens the shopping cart
+    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+
+    // Verifies the user is on the correct page
+    await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
+
+    // Clicks the "Checkout" button
+    await page.getByRole('button', { name: "Checkout" }).click();  // Locates the "Checkout" button and clicks it
+
+    // Verifies the user is on the correct page by URL checking
+    await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
+
+    // Enters first name, leaves other fields empty
+    await page.locator('[data-test="firstName"]').fill('John');  // Fills "John" in "First Name" field
+
+    // Clicks on the "Continue" button
+    await page.getByRole('button', { name: 'Continue' }).click();  // Locates the "Continue" button and clicks it
+
+    // Verifies Error message is visible anc contains specific text
+    await expect(page.locator('[data-test="error"]')).toBeVisible();  // Checks for visibility
+    await expect(page.locator('[data-test="error"]')).toContainText("Error: Last Name is required");  // Checks for a required text
 
 });
