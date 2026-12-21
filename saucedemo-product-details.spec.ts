@@ -27,7 +27,7 @@ test('Verify product details after selecting a product', async ({ page }) => {
 
     // Verifies product description is visible and have exact text
     await expect(page.locator('.inventory_details_desc')).toBeVisible();
-    await expect(page.locator('.inventory_details_desc')).toHaveText('carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.')
+    await expect(page.locator('.inventory_details_desc')).toHaveText('carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.');
 
     // Verify product price is visible and is $29.99
     await expect(page.locator('.inventory_details_price')).toBeVisible();
