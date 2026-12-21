@@ -17,7 +17,7 @@ test('Verify product details after selecting a product', async ({ page }) => {
     await page.locator('[data-test="inventory-item-name"]').first().click();
 
     // Verify the user is on the correct page
-    await expect(page).toHaveURL(/inventory-item.html?id=4/);
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
     // Verifies the page contains exactly 1 product
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveCount(1);
