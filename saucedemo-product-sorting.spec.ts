@@ -77,16 +77,16 @@ test('Verify sorting products alphabetically (A to Z)', async ({ page }) => {
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
 
-    // Sorts out the price from A to Z
+    // Sorts out the product names from A to Z
     await page.locator('[data-test="product-sort-container"]').selectOption('az');
 
-    // Retrieves the displayed product prices
+    // Retrieves the displayed product names
     const productNames = await page.locator('.inventory-item-name').allTextContents();
 
     // Verifies the order of productNames is equal to array of productNames in alphabetical order
     expect(productNames).toEqual([...productNames].sort());
 
-    // Verifies sorting out the price from A to Z
+    // Verifies sorting out the product names from A to Z
     await expect(page.locator('[data-test="product-sort-container"]')).toHaveValue('az');
 
 });
@@ -106,16 +106,16 @@ test('Verify sorting products alphabetically (Z to A)', async ({ page }) => {
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
 
-    // Sorts out the price from Z to A
+    // Sorts out the product names from Z to A
     await page.locator('[data-test="product-sort-container"]').selectOption('za');
 
-    // Retrieves the displayed product prices
+    // Retrieves the displayed product names
     const productNames = await page.locator('.inventory-item-name').allTextContents();
 
     // Verifies the order of productNames is equal to array of productNames in alphabetical order
     expect(productNames).toEqual([...productNames].sort().reverse());
 
-    // Verifies sorting out the price from A to Z
+    // Verifies sorting out the product names from Z to A
     await expect(page.locator('[data-test="product-sort-container"]')).toHaveValue('za');
 
 });
