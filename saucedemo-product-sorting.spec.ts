@@ -90,3 +90,11 @@ test('Verify sorting products alphabetically (A to Z)', async ({ page }) => {
     await expect(page.locator('[data-test="product-sort-container"]')).toHaveValue('az');
 
 });
+
+
+
+test('Verify sorting products alphabetically (Z to A)', async ({ page }) => {
+
+    
+
+});
