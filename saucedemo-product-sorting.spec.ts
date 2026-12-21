@@ -27,5 +27,13 @@ test('Verify sorting products by price (low to high)', async ({ page }) => {
 
     // Verifies order once again
     await expect(page.locator('[data-test="product-sort-container"]')).toHaveValue('lohi');
+
+});
+
+
+
+test('Verify sorting products by price (high to low)', async ({ page }) => {
+
     
+
 });
