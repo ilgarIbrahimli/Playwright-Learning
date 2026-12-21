@@ -45,4 +45,19 @@ test('Verify sorting products by price (high to low)', async ({ page }) => {
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
 
+    // Sorts out the price from high to low
+    await page.locator('[data-test="product-sort-container"]').selectOption('hilo');
+
+    // Retrieves the displayed product prices
+    const prices = await page.locator('.inventory-item-price').allTextContents();
+
+    // Converts array of strings into numbers
+    const numericPrices = prices.map(price => Number(price.replace('$', '')));
+
+    // Verifies the order of numericPrices is equal to array of numbers in descending order
+    expect(numericPrices).toEqual([...numericPrices].sort((a, b) => b - a));
+
+    // Verifies order once again
+    await expect(page.locator('[data-test="product-sort-container"]')).toHaveValue('hilo');
+
 });
