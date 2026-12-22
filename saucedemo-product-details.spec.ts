@@ -71,6 +71,9 @@ test('Verify adding a product to cart from product details page', async ({ page 
     // Navigate to the shopping cart
     await page.locator('[data-test="shopping-cart-link"]').click();
 
+    // Verify URL 
+    await expect(page).toHaveURL(/cart.html/);
+
     // Verify that Sauce Labs Backpack is present in the cart
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
 
