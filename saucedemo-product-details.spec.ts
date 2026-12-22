@@ -150,5 +150,16 @@ test('Verify returning to products page from product details', async ({ page }) 
     // Verify the user is on the correct page
     await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
+    // Clicks on the "Back to products" button 
+    await page.getByRole('button', { name: 'Back to products'}).click();
 
-);
+    // Verify the user is back on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+
+    // Verify that the product list is visible
+    await expect(page.locator('.inventory_list')).toBeVisible();
+
+    // Verify that Sauce Labs Backpack is still displayed
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+
+});
