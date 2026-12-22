@@ -125,6 +125,6 @@ test('Verify removing a product from cart from product details page', async ({ p
     await expect(page).toHaveURL(/cart.html/);
 
     // Verify that the cart contains zero products
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveCount(0);
+    await expect(page.locator('.cart_item')).toHaveCount(0);
 
 });
