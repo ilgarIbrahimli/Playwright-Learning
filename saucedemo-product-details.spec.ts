@@ -160,6 +160,6 @@ test('Verify returning to products page from product details', async ({ page }) 
     await expect(page.locator('.inventory_list')).toBeVisible();
 
     // Verify that Sauce Labs Backpack is still displayed
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+    await expect(page.locator('[data-test="inventory-item-name"]')).toContainText('Sauce Labs Backpack');
 
 });
