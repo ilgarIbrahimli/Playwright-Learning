@@ -78,3 +78,11 @@ test('Verify adding a product to cart from product details page', async ({ page 
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
 
 });
+
+
+
+test('Verify removing a product from cart from product details page', async ({ page }) => {
+
+    
+
+});
