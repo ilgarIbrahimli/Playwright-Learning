@@ -197,8 +197,8 @@ test('Verify product details remain correct after navigating back and forth', as
     // Verify the user is back on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
 
-    // // Clicks on the second product name "Sauce Labs Bike Light" 
-    await page.locator('[data-test="inventory-item-name"]').nth(2).click();
+    // Clicks on the second product name "Sauce Labs Bike Light" 
+    await page.locator('[data-test="inventory-item-name"]').nth(1).click();
 
     // Verify the user is on the correct page
     await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=0');
@@ -208,5 +208,5 @@ test('Verify product details remain correct after navigating back and forth', as
 
     // Verifies its price
     await expect(page.locator('.inventory_details_price')).toHaveText('$9.99');
-    
+
 });
