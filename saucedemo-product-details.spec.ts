@@ -163,3 +163,11 @@ test('Verify returning to products page from product details', async ({ page }) 
     await expect(page.locator('[data-test="item-4-title-link"]')).toContainText('Sauce Labs Backpack');
 
 });
+
+
+
+test('Verify product details remain correct after navigating back and forth', async ({ page }) =>{
+
+    
+
+});
