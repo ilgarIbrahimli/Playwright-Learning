@@ -37,3 +37,11 @@ test('Verify product details after selecting a product', async ({ page }) => {
     await expect(page.getByRole('button', { name : 'Add to cart'})).toBeVisible();
 
 });
+
+
+
+test('Verify adding a product to cart from product details page', async ({ page }) => {
+
+    
+
+});
