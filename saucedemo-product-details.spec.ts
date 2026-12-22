@@ -232,4 +232,10 @@ test('Verify product image on the details page', async ({ page }) => {
     // Verify the user is on the correct page
     await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
+    // Verify that the product image is visible
+    await expect(page.locator('.inventory_details_img')).toBeVisible();
+
+    // Verify that the product image has the correct src attribute
+    await expect(page.locator('.inventory_details_img img')).toHaveAttribute('src', '/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg');
+
 });
