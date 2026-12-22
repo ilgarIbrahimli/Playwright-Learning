@@ -210,3 +210,11 @@ test('Verify product details remain correct after navigating back and forth', as
     await expect(page.locator('.inventory_details_price')).toHaveText('$9.99');
 
 });
+
+
+
+test('Verify product image on the details page', async ({ page }) => {
+
+    
+
+});
