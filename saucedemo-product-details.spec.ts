@@ -128,3 +128,11 @@ test('Verify removing a product from cart from product details page', async ({ p
     await expect(page.locator('.cart_item')).toHaveCount(0);
 
 });
+
+
+
+test('Verify returning to products page from product details', async ({ page }) => {
+
+    
+
+);
