@@ -168,6 +168,34 @@ test('Verify returning to products page from product details', async ({ page }) 
 
 test('Verify product details remain correct after navigating back and forth', async ({ page }) =>{
 
-    
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
+    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
+    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+
+    // Clicks on the first product name - Sauce Labs Backpack 
+    await page.locator('[data-test="inventory-item-name"]').first().click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+
+    // Verifies its name
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+
+    // Verifies its price
+    await expect(page.locator('.inventory_details_price')).toHaveText('$29.99');
+
+    // Clicks on the "Back to products" button 
+    await page.getByRole('button', { name: 'Back to products'}).click();
+
+    // Verify the user is back on the products page
+    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+
 
 });
