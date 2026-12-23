@@ -275,3 +275,11 @@ test('Verify product description and price', async ({ page}) => {
     await expect(page.locator('[data-test="add-to-cart"]')).toBeEnabled();
 
 });
+
+
+
+test('Verify product image alternative text (alt attribute)', async ({ page }) => {
+
+    
+
+});
