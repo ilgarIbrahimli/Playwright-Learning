@@ -405,4 +405,22 @@ test('Verify the cart badge updates when adding products from different product-
     // Clicks on the first product name - Sauce Labs Backpack
     await page.locator('[data-test="inventory-item-name"]').first().click();
 
+    // Clicks on the "Add to cart" button
+    await page.getByRole('button', { name: 'Add to cart' }).click();
+
+    // Verify that the shopping cart badge displays 1
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+
+    // Clicks on the "Back to products" button
+    await page.getByRole('button', { name: 'Back to products'}).click();
+
+    // Clicks on the second product name - Sauce Labs Bike Light
+    await page.locator('[data-test="inventory-item-name"]').nth(1).click();
+
+    // Clicks on the "Add to cart" button
+    await page.getByRole('button', { name: 'Add to cart' }).click();
+
+    // Verify that the shopping cart badge displays 2
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
+
 });
