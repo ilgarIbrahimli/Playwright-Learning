@@ -257,4 +257,20 @@ test('Verify product description and price', async ({ page}) => {
     // Clicks on the second product name - Sauce Labs Bike Light 
     await page.locator('[data-test="inventory-item-name"]').nth(1).click();
 
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=0');
+
+    // Verifies the name of the product
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Bike Light');
+
+    // Verifies product description is visible and have exact text
+    await expect(page.locator('.inventory_details_desc')).toBeVisible();
+    await expect(page.locator('.inventory_details_desc')).toHaveText("A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.");
+
+    // Verifies the price of the product
+    await expect(page.locator('.inventory_details_price')).toHaveText('$9.99');
+
+    // Verifies that the Add to cart button is enabled
+    await expect(page.locator('[data-test="add-to-cart-button"]')).toBeEnabled();
+
 });
