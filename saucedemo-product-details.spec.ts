@@ -488,3 +488,11 @@ test('Verify cart contents after navigating between product details', async ({ p
     await expect(page.locator('.inventory_item_price').nth(1)).toHaveText('$9.99');
 
 });
+
+
+
+test('Verify product details using 3 products', async ({ page }) => {
+
+    
+
+});
