@@ -338,4 +338,10 @@ test('Verify the product details page after refreshing', async ({ page }) => {
     // Verify the user is still on the correct page after refresh
     await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
+    // Verifies the name of the product
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+
+    // Verifies the price of the product
+    await expect(page.locator('.inventory_details_price')).toHaveText('$29.99');
+
 });
