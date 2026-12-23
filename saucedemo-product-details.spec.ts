@@ -405,6 +405,9 @@ test('Verify the cart badge updates when adding products from different product-
     // Clicks on the first product name - Sauce Labs Backpack
     await page.locator('[data-test="inventory-item-name"]').first().click();
 
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+
     // Clicks on the "Add to cart" button
     await page.getByRole('button', { name: 'Add to cart' }).click();
 
@@ -416,6 +419,9 @@ test('Verify the cart badge updates when adding products from different product-
 
     // Clicks on the second product name - Sauce Labs Bike Light
     await page.locator('[data-test="inventory-item-name"]').nth(1).click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=0');
 
     // Clicks on the "Add to cart" button
     await page.getByRole('button', { name: 'Add to cart' }).click();
