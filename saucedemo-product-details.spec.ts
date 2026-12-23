@@ -317,7 +317,6 @@ test('Verify the product details page after refreshing', async ({ page }) => {
     await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
     await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
 
-
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
 
