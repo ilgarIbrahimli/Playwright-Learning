@@ -367,6 +367,22 @@ test('Verify product details page after navigating back and forth', async ({ pag
     // Verify the user is on the correct page
     await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
-    
+    // Navigates back using goBack()
+    await page.goBack();
 
+    // Verify the user is back on the products page
+    await expect(page).toHaveURL(/inventory.html/);
+
+    // Navigates forward using goForward()
+    await page.goForward();
+
+    // Verify the user is back on the product details page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+
+    // Verifies the name of the product
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+
+    // Verifies the price of the product
+    await expect(page.locator('.inventory_details_price')).toHaveText('$29.99');
+    
 });
