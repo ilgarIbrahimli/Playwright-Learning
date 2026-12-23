@@ -391,6 +391,18 @@ test('Verify product details page after navigating back and forth', async ({ pag
 
 test('Verify the cart badge updates when adding products from different product-details pages', async ({ page }) => {
 
-    
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    await page.locator('[data-test="login-button"]').click();
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);
+
+    // Clicks on the first product name - Sauce Labs Backpack
+    await page.locator('[data-test="inventory-item-name"]').first().click();
 
 });
