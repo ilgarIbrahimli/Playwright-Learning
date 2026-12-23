@@ -493,6 +493,57 @@ test('Verify cart contents after navigating between product details', async ({ p
 
 test('Verify product details using 3 products', async ({ page }) => {
 
-    
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    await page.locator('[data-test="login-button"]').click();
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);
+
+    // Clicks on the first product name - Sauce Labs Backpack
+    await page.locator('[data-test="inventory-item-name"]').first().click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+
+    // Verifies product name and price
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+    await expect(page.locator('.inventory_details_price')).toHaveText('$29.99');
+
+    // Clicks on the "Back to products" button
+    await page.getByRole('button', { name: 'Back to products'}).click();
+
+    // Verifies the user is back on the products page
+    await expect(page).toHaveURL(/inventory.html/);
+
+    // Clicks on the second product name - Sauce Labs Bike Light
+    await page.locator('[data-test="inventory-item-name"]').nth(1).click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=0');
+
+    // Verifies product name and price
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Bike Light');
+    await expect(page.locator('.inventory_details_price')).toHaveText('$9.99');
+
+    // Clicks on the "Back to products" button
+    await page.getByRole('button', { name: 'Back to products'}).click();
+
+    // Verifies the user is back on the products page
+    await expect(page).toHaveURL(/inventory.html/);
+
+    // Clicks on the third product name - Sauce Labs Bolt T-Shirt
+    await page.locator('[data-test="inventory-item-name"]').nth(2).click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=1');
+
+    // Verifies product name and price
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Bolt T-Shirt');
+    await expect(page.locator('.inventory_details_price')).toHaveText('$15.99');
 
 });
