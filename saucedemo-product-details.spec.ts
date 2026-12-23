@@ -327,6 +327,10 @@ test('Verify the product details page after refreshing', async ({ page }) => {
     // Verify the user is on the correct page
     await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
-    
+    // Refreshes the page
+    await page.reload();
+
+    // Verify the user is still on the correct page after refresh
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
 
 });
