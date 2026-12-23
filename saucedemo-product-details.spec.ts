@@ -300,6 +300,7 @@ test('Verify product image alternative text (alt attribute)', async ({ page }) =
     // Verify that the product image container is visible
     await expect(page.locator('.inventory_details_img')).toBeVisible();
 
-    
+    // Verifies the alt attribute of the product image
+    await expect(page.locator('.inventory_details_img')).toHaveAttribute('alt', 'Sauce Labs Backpack');
 
 });
