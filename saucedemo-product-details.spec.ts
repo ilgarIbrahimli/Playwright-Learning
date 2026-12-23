@@ -430,3 +430,11 @@ test('Verify the cart badge updates when adding products from different product-
     await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
 
 });
+
+
+
+test('Verify cart contents after navigating between product details', async ({ page }) => {
+
+    
+
+});
