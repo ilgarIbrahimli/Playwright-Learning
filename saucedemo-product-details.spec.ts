@@ -239,3 +239,10 @@ test('Verify product image on the details page', async ({ page }) => {
     await expect(page.locator('.inventory_details_img')).toHaveAttribute('src', '/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg');
 
 });
+
+
+test('Verify product description and price', async ({ page}) => {
+
+    
+
+});
