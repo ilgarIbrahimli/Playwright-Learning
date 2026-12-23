@@ -435,6 +435,39 @@ test('Verify the cart badge updates when adding products from different product-
 
 test('Verify cart contents after navigating between product details', async ({ page }) => {
 
-    
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login using valid credentials:
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    await page.locator('[data-test="login-button"]').click();
+
+    // Verifies the user is on the products page
+    await expect(page).toHaveURL(/inventory.html/);
+
+    // Clicks on the first product name - Sauce Labs Backpack
+    await page.locator('[data-test="inventory-item-name"]').first().click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+
+    // Clicks on the "Add to cart" button
+    await page.getByRole('button', { name: 'Add to cart' }).click();
+
+    // Verify that the shopping cart badge displays 1
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+
+    // Clicks on the "Back to products" button
+    await page.getByRole('button', { name: 'Back to products'}).click();
+
+    // Clicks on the second product name - Sauce Labs Bike Light
+    await page.locator('[data-test="inventory-item-name"]').nth(1).click();
+
+    // Verify the user is on the correct page
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=0');
+
+    // Clicks on the "Add to cart" button
+    await page.getByRole('button', { name: 'Add to cart' }).click();
 
 });
