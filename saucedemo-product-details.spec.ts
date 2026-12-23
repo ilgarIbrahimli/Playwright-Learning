@@ -477,7 +477,7 @@ test('Verify cart contents after navigating between product details', async ({ p
     await expect(page).toHaveURL(/cart.html/);
 
     // Verify that there are exactly 2 products in the cart
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveCount(2);
+    await expect(page.locator('.cart_item')).toHaveCount(2);
 
     // Verifies both product names are present in the cart
     await expect(page.locator('[data-test="inventory-item-name"]').first()).toHaveText('Sauce Labs Backpack');
