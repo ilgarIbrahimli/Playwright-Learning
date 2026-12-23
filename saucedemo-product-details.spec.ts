@@ -470,4 +470,21 @@ test('Verify cart contents after navigating between product details', async ({ p
     // Clicks on the "Add to cart" button
     await page.getByRole('button', { name: 'Add to cart' }).click();
 
+    // Clicks on the shopping cart link to navigate to the cart page
+    await page.locator('[data-test="shopping-cart-link"]').click();
+
+    // Verify URL
+    await expect(page).toHaveURL(/cart.html/);
+
+    // Verify that there are exactly 2 products in the cart
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveCount(2);
+
+    // Verifies both product names are present in the cart
+    await expect(page.locator('[data-test="inventory-item-name"]').first()).toHaveText('Sauce Labs Backpack');
+    await expect(page.locator('[data-test="inventory-item-name"]').nth(1)).toHaveText('Sauce Labs Bike Light');
+
+    // Verifies both product prices are present in the cart
+    await expect(page.locator('.inventory_item_price').first()).toHaveText('$29.99');
+    await expect(page.locator('.inventory_item_price').nth(1)).toHaveText('$9.99');
+
 });
