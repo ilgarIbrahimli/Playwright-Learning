@@ -241,6 +241,7 @@ test('Verify product image on the details page', async ({ page }) => {
 });
 
 
+
 test('Verify product description and price', async ({ page}) => {
 
     // Navigates to intended URL
@@ -271,6 +272,6 @@ test('Verify product description and price', async ({ page}) => {
     await expect(page.locator('.inventory_details_price')).toHaveText('$9.99');
 
     // Verifies that the Add to cart button is enabled
-    await expect(page.locator('[data-test="add-to-cart-button"]')).toBeEnabled();
+    await expect(page.locator('[data-test="add-to-cart"]')).toBeEnabled();
 
 });
