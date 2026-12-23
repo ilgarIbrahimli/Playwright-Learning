@@ -384,5 +384,13 @@ test('Verify product details page after navigating back and forth', async ({ pag
 
     // Verifies the price of the product
     await expect(page.locator('.inventory_details_price')).toHaveText('$29.99');
+
+});
+
+
+
+test('Verify the cart badge updates when adding products from different product-details pages', async ({ page }) => {
+
     
+
 });
