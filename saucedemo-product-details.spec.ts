@@ -1,25 +1,15 @@
 import {test, expect} from '@playwright/test';
-import { Page } from '@playwright/test';
-
-async function login(page: Page) {
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
-
-    // Verifies the URL
-    await expect(page).toHaveURL(/inventory.html/);
-}
+import { login } from './helpers/auth';
 
 
 
 test('Verify product details after selecting a product', async ({ page }) => {
 
-    // Navigates to intended URL, logs in, and verifies the user is on the products page
+    // Navigates to intended URL, logs in
     await login(page);
+
+    // Verifies the URL
+    await expect(page).toHaveURL(/inventory.html/);
 
     // Clicks on the first product name - Sauce Labs Backpack 
     await page.locator('[data-test="inventory-item-name"]').first().click();
