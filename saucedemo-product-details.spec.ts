@@ -6,7 +6,7 @@ import { login } from './helpers/auth';
 test('Verify product details after selecting a product', async ({ page }) => {
 
     // Navigates to intended URL, logs in
-    await login(page);
+    await login(page, 'standard_user', 'secret_sauce');
 
     // Verifies the URL
     await expect(page).toHaveURL(/inventory.html/);
@@ -41,7 +41,7 @@ test('Verify product details after selecting a product', async ({ page }) => {
 test('Verify adding a product to cart from product details page', async ({ page }) => {
 
     // Navigates to intended URL, logs in, and verifies the user is on the products page
-    await login(page);
+    await login(page, 'standard_user', 'secret_sauce');
 
     // Clicks on the first product name - Sauce Labs Backpack 
     await page.locator('[data-test="inventory-item-name"]').first().click();
