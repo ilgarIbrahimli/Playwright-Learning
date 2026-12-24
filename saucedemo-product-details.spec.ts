@@ -9,7 +9,13 @@ test('Verify product details after selecting a product', async ({ page }) => {
     // Creates an instance of the LoginPage class
     const loginPage = new LoginPage(page);
 
-    // Navigates to intended URL, logs in
+    // Navigates to intended URL
+    await page.goto('https://www.saucedemo.com/');
+
+    // Verifies the login page is displayed
+    expect(await loginPage.isLoginPageDisplayed()).toBe(true);
+
+    // Log in using the login method of the LoginPage class
     await loginPage.login('standard_user', 'secret_sauce');
 
     // Verifies the URL
