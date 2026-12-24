@@ -1,9 +1,10 @@
 import { Page } from '@playwright/test';
 
 export async function login(
+    
     page: Page,
-    username: string,
-    password: string
+    username: string = 'standard_user',
+    password: string = 'secret_sauce'
 
 ) {
 
