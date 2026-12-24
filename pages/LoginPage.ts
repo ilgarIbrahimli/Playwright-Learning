@@ -27,4 +27,10 @@ export class LoginPage {
 
     }
 
+    async isLoginPageDisplayed() {
+        
+        return await this.usernameInput.isVisible();
+
+    }
+
 }
