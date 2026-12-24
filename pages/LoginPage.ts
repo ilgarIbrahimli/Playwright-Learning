@@ -14,7 +14,15 @@ export class LoginPage {
         this.usernameInput = this.page.locator('[data-test="username"]');          
         this.passwordInput = this.page.locator('[data-test="password"]');
         this.loginButton = this.page.locator('[data-test="login-button"]');
-        
+
+    }
+
+    async  login(username: string, passsword: string) {
+
+        await this.usernameInput.fill(username);
+        await this.passwordInput.fill(passsword);
+        await this.loginButton.click();
+
     }
 
 }
