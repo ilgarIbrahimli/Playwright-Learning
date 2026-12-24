@@ -4,7 +4,7 @@ import { login } from './helpers/auth';
 test('Verify the checkout information page', async ({ page }) => {
 
     // Navigates to intended URL, logs in
-    await login(page, 'standard_user', 'secret_sauce');
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
@@ -36,13 +36,8 @@ test('Verify the checkout information page', async ({ page }) => {
 
 test('Verify checkout form validation with all fields empty', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL, logs in
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
@@ -75,13 +70,8 @@ test('Verify checkout form validation with all fields empty', async ({ page }) =
 
 test('Verify checkout form validation with First Name filled', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL, logs in
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
@@ -117,13 +107,8 @@ test('Verify checkout form validation with First Name filled', async ({ page }) 
 
 test('Verify checkout form validation with Postal Code left empty', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL, logs in
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
@@ -160,13 +145,8 @@ test('Verify checkout form validation with Postal Code left empty', async ({ pag
 
 test('Verify successfull checkout', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL, logs in
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
@@ -207,13 +187,8 @@ test('Verify successfull checkout', async ({ page }) => {
 
 test('Verify checkout overview details', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL, logs in
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
@@ -262,13 +237,8 @@ test('Verify checkout overview details', async ({ page }) => {
 
 test('Verify successful order completion', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
-
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL, logs in
+    await login(page);
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
