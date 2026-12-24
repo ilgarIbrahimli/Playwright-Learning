@@ -17,12 +17,15 @@ export class LoginPage {
 
     }
 
-    async  login(username: string, passsword: string) {
+    async  login(
 
-        await this.page.goto('https://www.saucedemo.com/');
+        username: string = 'standard_user',
+        password: string = 'secret_sauce'
+
+    ) {
 
         await this.usernameInput.fill(username);
-        await this.passwordInput.fill(passsword);
+        await this.passwordInput.fill(password);
         await this.loginButton.click();
 
     }
@@ -30,6 +33,12 @@ export class LoginPage {
     async isLoginPageDisplayed() {
         
         return await this.usernameInput.isVisible();
+
+    }
+
+    async navigate() {
+        
+        await this.page.goto('https://www.saucedemo.com/');
 
     }
 

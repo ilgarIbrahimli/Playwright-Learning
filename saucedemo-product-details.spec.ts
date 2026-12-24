@@ -10,13 +10,13 @@ test('Verify product details after selecting a product', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
+    await loginPage.navigate();
 
     // Verifies the login page is displayed
     expect(await loginPage.isLoginPageDisplayed()).toBe(true);
 
     // Log in using the login method of the LoginPage class
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login();
 
     // Verifies the URL
     await expect(page).toHaveURL(/inventory.html/);
