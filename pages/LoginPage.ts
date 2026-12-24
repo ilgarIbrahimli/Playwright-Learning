@@ -19,6 +19,8 @@ export class LoginPage {
 
     async  login(username: string, passsword: string) {
 
+        await this.page.goto('https://www.saucedemo.com/');
+
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(passsword);
         await this.loginButton.click();

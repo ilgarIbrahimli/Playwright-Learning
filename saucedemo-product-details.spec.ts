@@ -1,12 +1,16 @@
 import {test, expect} from '@playwright/test';
 import { login } from './helpers/auth';
+import { LoginPage } from './pages/LoginPage';
 
 
 
 test('Verify product details after selecting a product', async ({ page }) => {
 
+    // Creates an instance of the LoginPage class
+    const loginPage = new LoginPage(page);
+
     // Navigates to intended URL, logs in
-    await login(page);
+    await loginPage.login('standard_user', 'secret_sauce');
 
     // Verifies the URL
     await expect(page).toHaveURL(/inventory.html/);
