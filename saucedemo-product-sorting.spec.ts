@@ -1,10 +1,13 @@
 import {test, expect} from '@playwright/test'
 import { login } from './helpers/auth';
+import { LoginPage } from './pages/LoginPage';
 
 test('Verify sorting products by price (low to high)', async ({ page }) => {
 
     // Navigates to intended URL, logs in
-    await login(page);
+    const loginPage = new LoginPage(page);
+    await loginPage.navigate();
+    await loginPage.login();
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
