@@ -4,7 +4,7 @@ import { login } from './helpers/auth';
 test('Verify the checkout information page', async ({ page }) => {
 
     // Navigates to intended URL, logs in
-    await login(page);
+    await login(page, 'standard_user', 'secret_sauce');
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
