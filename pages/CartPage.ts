@@ -22,5 +22,13 @@ export class CartPage {
         this.productNames = this.page.locator('.inventory_item_name');
 
     }
-    
+
+    // Method to verify the number of cart items displayed matches the expected count
+    async verifyCartItemsCount(count: number) {
+
+        // Verifies that the number of cart items matches the expected count
+        await expect(this.cartItems).toHaveCount(count);
+
+    }
+
 }

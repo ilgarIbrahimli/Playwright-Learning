@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { InventoryPage } from './pages/InventoryPage';
 import { LoginPage } from './pages/LoginPage';
+import { CartPage } from './pages/CartPage';
+
+
 
 test('Verify adding a product to the cart', async ({ page }) => {
 
@@ -179,6 +182,9 @@ test('Verify individual products in the cart', async ({ page }) => {
 
     // Clicks on the shopping cart button to continue checkout
     await inventoryPage.openCart();
+
+    // Create instance of CartPage
+    const cartPage = new CartPage(page);
 
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
