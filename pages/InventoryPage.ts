@@ -9,6 +9,7 @@ export class InventoryPage {
     private menuButton: Locator;
     private logoutLink: Locator;
     private inventoryContainer: Locator;
+    private addtoCartButtons: Locator;
 
     // Constructor to initialize the InventoryPage class with the Page object and locators
     constructor(page: Page) {
@@ -16,10 +17,17 @@ export class InventoryPage {
         // Initializes the page object
         this.page = page;
 
-        // Initializes the locators for the menu button, logout link, and inventory container
+        // Initializes the locators for the menu button
         this.menuButton = this.page.locator('#react-burger-menu-btn');
+
+        // Initializes the locator for the logout link
         this.logoutLink = this.page.locator('#logout_sidebar_link');
+
+        // Initializes the locator for the inventory container
         this.inventoryContainer = this.page.locator('.inventory_list');
+
+        // Initializes the locator for the "Add to Cart" buttons
+        this.addtoCartButtons = this.page.getByRole('button', { name: 'Add to Cart' });
 
     }
 
@@ -60,6 +68,14 @@ export class InventoryPage {
 
         // Verifies that the inventory container is visible on the inventory page
         await expect(this.inventoryContainer).toBeVisible();
+
+    }
+
+    // Method to add the first product to the cart by clicking the first "Add to Cart" button
+    async addFirstProductToCart() {
+
+        // Clicks the first "Add to Cart" button to add the first product to the cart
+        await this.addtoCartButtons.first().click();
 
     }
 
