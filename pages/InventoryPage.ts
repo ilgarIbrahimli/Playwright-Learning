@@ -10,6 +10,7 @@ export class InventoryPage {
     private logoutLink: Locator;
     private inventoryContainer: Locator;
     private addtoCartButtons: Locator;
+    private cartBadge: Locator;
 
     // Constructor to initialize the InventoryPage class with the Page object and locators
     constructor(page: Page) {
@@ -28,6 +29,9 @@ export class InventoryPage {
 
         // Initializes the locator for the "Add to Cart" buttons
         this.addtoCartButtons = this.page.getByRole('button', { name: 'Add to Cart' });
+
+        // Initializes the locator for the cart badge
+        this.cartBadge = this.page.locator('.shopping_cart_badge');
 
     }
 
@@ -76,6 +80,14 @@ export class InventoryPage {
 
         // Clicks the first "Add to Cart" button to add the first product to the cart
         await this.addtoCartButtons.first().click();
+
+    }
+
+    // Method to verify the cart badge displays the expected count of items in the cart
+    async verifyCartBadge(count: string) {
+
+        // Verifies that the cart badge displays the expected count of items in the cart
+        await expect(this.cartBadge).toHaveText(count);
 
     }
 

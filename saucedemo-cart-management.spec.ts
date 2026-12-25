@@ -21,7 +21,7 @@ test('Verify adding a product to the cart', async ({ page }) => {
     await inventoryPage.addFirstProductToCart();
 
     // Verifies the cart badge displaying 1
-    await expect(page.locator('.shopping_cart_badge')).toContainText('1');
+    await inventoryPage.verifyCartBadge('1');
 
 });
 
