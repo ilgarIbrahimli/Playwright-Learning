@@ -44,6 +44,9 @@ export class LoginPage {
         await expect(this.passwordInput).toBeVisible();
         await expect(this.loginButton).toBeVisible();
 
+        // Verifies that the login button is enabled
+        await expect(this.loginButton).toBeEnabled();
+
     }
 
     async navigate() {
