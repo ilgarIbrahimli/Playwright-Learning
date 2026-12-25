@@ -11,6 +11,7 @@ export class InventoryPage {
     private inventoryContainer: Locator;
     private addtoCartButtons: Locator;
     private cartBadge: Locator;
+    private shoppingCartLink: Locator;
 
     // Constructor to initialize the InventoryPage class with the Page object and locators
     constructor(page: Page) {
@@ -28,10 +29,13 @@ export class InventoryPage {
         this.inventoryContainer = this.page.locator('.inventory_list');
 
         // Initializes the locator for the "Add to Cart" buttons
-        this.addtoCartButtons = this.page.getByRole('button', { name: 'Add to Cart' });
+        this.addtoCartButtons = this.page.locator('.btn_inventory');
 
         // Initializes the locator for the cart badge
         this.cartBadge = this.page.locator('.shopping_cart_badge');
+
+        // Initializes the locator for the shopping cart link
+        this.shoppingCartLink = this.page.locator('[data-test="shopping-cart-link"]');
 
     }
 
@@ -75,11 +79,11 @@ export class InventoryPage {
 
     }
 
-    // Method to add the first product to the cart by clicking the first "Add to Cart" button
-    async addFirstProductToCart() {
+    // Method to add the nth product to the cart by clicking the nth "Add to Cart" button
+    async addProductToCart(index: number) {
 
         // Clicks the first "Add to Cart" button to add the first product to the cart
-        await this.addtoCartButtons.first().click();
+        await this.addtoCartButtons.nth(index).click();
 
     }
 
@@ -89,6 +93,13 @@ export class InventoryPage {
         // Verifies that the cart badge displays the expected count of items in the cart
         await expect(this.cartBadge).toHaveText(count);
 
+    }
+
+    // Method to open the cart page by clicking the shopping cart link
+    async openCart() {
+
+        // Clicks the shopping cart link to open the cart page
+        await this.shoppingCartLink.click();
     }
 
 }

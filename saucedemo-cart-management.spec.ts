@@ -18,7 +18,7 @@ test('Verify adding a product to the cart', async ({ page }) => {
     await inventoryPage.verifyInventoryPageDisplayed();
 
     // Adds a product to shopping cart
-    await inventoryPage.addFirstProductToCart();
+    await inventoryPage.addProductToCart(0);
 
     // Verifies the cart badge displaying 1
     await inventoryPage.verifyCartBadge('1');
@@ -156,24 +156,29 @@ test('Verify cart quantity decreases after removing one product', async ({ page 
 
 test('Verify individual products in the cart', async ({ page }) => {
 
+    const loginPage = new LoginPage(page);
+
     // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
+    await loginPage.navigate();
 
     // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    await loginPage.login();
+
+    const inventoryPage = new InventoryPage(page);
 
     // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL contaning /inventory.html/
+    await inventoryPage.verifyInventoryPageDisplayed();
 
     // Adds a product to shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the third "Add to cart button" and clicks it. Again we use first()
+    await inventoryPage.addProductToCart(0);  // Locates the first "Add to cart button" and clicks it
+    await inventoryPage.addProductToCart(1);  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
+    await inventoryPage.addProductToCart(2);  // Locates the third "Add to cart button" and clicks it. Again we use first()
 
-    // Continues checkout process
-    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+    // Verify the cart badge displaying 3
+    await inventoryPage.verifyCartBadge('3');  // Verifies the shopping cart badge contains 3
+
+    // Clicks on the shopping cart button to continue checkout
+    await inventoryPage.openCart();
 
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
