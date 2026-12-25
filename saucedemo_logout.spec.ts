@@ -17,6 +17,8 @@ test('Verify successful logout', async ({ page }) => {
     // Create an instance of the InventoryPage class
     const inventoryPage = new InventoryPage(page);
 
+    await inventoryPage.verifyInventoryPageDisplayed();
+
     // Opens the menu
     await inventoryPage.openMenu();
 
