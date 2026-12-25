@@ -47,6 +47,15 @@ export class InventoryPage {
 
     }
 
+    // Method to verify that the logout link is visible on the page
+    async verifyLogoutLinkIsVisible() {
+
+        // Verifies that the logout link is visible on the page
+        await expect(this.logoutLink).toBeVisible();
+
+    }
+
+    // Method to verify that the inventory page is displayed by checking the visibility of the inventory container
     async verifyInventoryPageDisplayed() {
 
         // Verifies that the inventory container is visible on the inventory page
