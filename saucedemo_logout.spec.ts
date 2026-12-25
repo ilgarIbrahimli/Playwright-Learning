@@ -24,7 +24,7 @@ test('Verify successful logout', async ({ page }) => {
     await inventoryPage.logout();
 
     // Verifies successful logout by checking the login page URL
-    await expect(page).toHaveURL('https://www.saucedemo.com/');
+    await inventoryPage.verifyLogout();
 
     // Verifies that the username input field is visible again
     await expect(loginPage.usernameInput).toBeVisible();

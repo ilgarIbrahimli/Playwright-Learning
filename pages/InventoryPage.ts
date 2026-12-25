@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 export class InventoryPage {
 
@@ -25,6 +25,11 @@ export class InventoryPage {
 
         await this.logoutLink.click();
 
+    }
+
+    async verifyLogout() {
+
+        await expect(this.page).toHaveURL('https://www.saucedemo.com/');
     }
 
 }
