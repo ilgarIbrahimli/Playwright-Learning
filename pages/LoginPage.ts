@@ -32,7 +32,7 @@ export class LoginPage {
 
     async isLoginPageDisplayed() {
         
-        return await this.usernameInput.isVisible();
+        await expect(this.usernameInput).toBeVisible();
 
     }
 

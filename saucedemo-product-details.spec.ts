@@ -13,7 +13,7 @@ test('Verify product details after selecting a product', async ({ page }) => {
     await loginPage.navigate();
 
     // Verifies the login page is displayed
-    expect(await loginPage.isLoginPageDisplayed()).toBe(true);
+    await loginPage.isLoginPageDisplayed();
 
     // Log in using the login method of the LoginPage class
     await loginPage.login();
