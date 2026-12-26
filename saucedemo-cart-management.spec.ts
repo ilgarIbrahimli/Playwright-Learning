@@ -58,8 +58,13 @@ test('Remove a product from the cart after adding on cart page', async ({ page }
     // Removes the added item on the shopping cart
     await page.getByRole('button', { name: 'Remove' }).click();  // Locates the "Remove" button anc clicks it
 
-    // Verifies the cart badge not visible and displaying nothing
-    await expect(page.locator('.cart_item')).toHaveCount(0);
+    // Create an instance of CartPage
+    const cartPage = new CartPage(page);
+
+    // Verifies the cart badge displays nothing
+    await cartPage.verifyCartIsEmpty();
+    
+    // Verifies the cart badge is not visible
     await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();  // Verifies the shopping cart dabge contains nothing
 
 });

@@ -69,4 +69,12 @@ export class CartPage {
 
     }
 
+    // Method to verify a cart is empty
+    async verifyCartIsEmpty() {
+
+        // Verifies that the number of cart items is 0
+        await expect(this.cartItems).toHaveCount(0);
+
+    }
+
 }
