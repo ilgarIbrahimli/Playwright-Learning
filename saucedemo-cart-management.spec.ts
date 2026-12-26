@@ -220,4 +220,11 @@ test('Verify individual products and their prices in the cart', async ({ page })
         '$15.99'
     ]);
 
+    // Verifies that the product quantity matches its expected value
+    await cartPage.verifyProductQuantities([
+        '1',
+        '1',
+        '1'
+    ]);
+
 });
