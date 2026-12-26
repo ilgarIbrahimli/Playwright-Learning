@@ -16,6 +16,9 @@ export class CartPage {
     // Locator for cart container
     private cartContainer: Locator;
 
+    // Locator for product prices
+    private productPrices: Locator;
+
     constructor(page: Page) {
 
         // Initializes the page object
@@ -29,6 +32,9 @@ export class CartPage {
 
         // Initializes the locator for cart container
         this.cartContainer = this.page.locator('.cart_list');
+
+        // Initializes the locator for price
+        this.productPrices = this.page.locator('.inventory_item_price');
 
     }
 
@@ -49,9 +55,9 @@ export class CartPage {
     }
 
     // Method to verify individual product names
-    async verifyProductnames(expectedNames: string[]) {
+    async verifyProductNames(expectedNames: string[]) {
 
-        // Itarates through the expected product names
+        // Iterates through the expected product names
         for(let i = 0; i < expectedNames.length; i++) {
 
             // Verifies that each product name matches its expected value
@@ -76,5 +82,24 @@ export class CartPage {
         await expect(this.cartItems).toHaveCount(0);
 
     }
+
+    // Method to verify individual product price
+    async verifyProductPrice(index: number, expectedPrice: string) {
+
+        // Verifies that the product price matches its expected value
+        await expect(this.productPrices.nth(index)).toHaveText(expectedPrice);
+
+    }
+
+    // Method to verify product prices
+    async verifyProductPrices(expectedPrices: string[]) {
+
+        for (let i =0; i < expectedPrices.length; i++) {
+
+            await expect(this.productPrices.nth(i)).toHaveText(expectedPrices[i]);
+
+        }
+    }
+
 
 }

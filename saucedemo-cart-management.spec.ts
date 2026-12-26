@@ -162,7 +162,7 @@ test('Verify cart quantity decreases after removing one product', async ({ page 
 
 
 
-test('Verify individual products in the cart', async ({ page }) => {
+test('Verify individual products and their prices in the cart', async ({ page }) => {
 
     const loginPage = new LoginPage(page);
 
@@ -201,9 +201,23 @@ test('Verify individual products in the cart', async ({ page }) => {
     await expect(page.locator('.cart_item')).toHaveCount(3);  // Counts the number of cart_item classes which the container for each product in the cart, and matches it to 3
     
     // Verifies individual product names by passing an array of three expected product names to the method
-    await cartPage.verifyProductnames([
+    await cartPage.verifyProductNames([
         'Sauce Labs Backpack',
         'Sauce Labs Bike Light',
         'Sauce Labs Bolt T-Shirt'
     ]);
+
+
+    /* Individual price verifying
+    await cartPage.verifyProductPrice(0, '$29.99');
+    await cartPage.verifyProductPrice(1, '$9.99');
+    await cartPage.verifyProductPrice(2, '$15.99');
+    */
+
+    await cartPage.verifyProductPrices([
+        '$29.99',
+        '$9.99',
+        '$15.99'
+    ]);
+
 });
