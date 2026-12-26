@@ -40,11 +40,24 @@ export class CartPage {
 
     }
 
-    // Method to verify individual product names
-    async verifyProductname(index: number, expectedName: string) {
+    // Method to verify individual product name
+    async verifyProductName(index: number, expectedName: string) {
 
-        // Verifies that the nth product have an exact name as expectedName
+        // Verifies that the product name matches its expected value 
         await expect(this.productNames.nth(index)).toHaveText(expectedName);
+
+    }
+
+    // Method to verify individual product names
+    async verifyProductnames(expectedNames: string[]) {
+
+        // Itarates through the expected product names
+        for(let i = 0; i < expectedNames.length; i++) {
+
+            // Verifies that each product name matches its expected value
+            await expect(this.productNames.nth(i)).toHaveText(expectedNames[i]);
+
+        }
 
     }
 

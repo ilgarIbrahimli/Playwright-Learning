@@ -195,9 +195,10 @@ test('Verify individual products in the cart', async ({ page }) => {
     // Verify that exactly three cart items are displayed
     await expect(page.locator('.cart_item')).toHaveCount(3);  // Counts the number of cart_item classes which the container for each product in the cart, and matches it to 3
     
-    // Verifies individual product names
-    await cartPage.verifyProductname(0, 'Sauce Labs Backpack');
-    await cartPage.verifyProductname(1, 'Sauce Labs Bike Light');
-    await cartPage.verifyProductname(2, 'Sauce Labs Bolt T-Shirt');
-     
+    // Verifies individual product names by passing an array of three expected product names to the method
+    await cartPage.verifyProductnames([
+        'Sauce Labs Backpack',
+        'Sauce Labs Bike Light',
+        'Sauce Labs Bolt T-Shirt'
+    ]);
 });
