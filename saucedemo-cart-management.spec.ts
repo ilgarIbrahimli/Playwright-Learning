@@ -186,6 +186,9 @@ test('Verify individual products in the cart', async ({ page }) => {
     // Create instance of CartPage
     const cartPage = new CartPage(page);
 
+    // Verifies the user is on the cart page 
+    await cartPage.verifyCartPageDisplayed();
+
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
 

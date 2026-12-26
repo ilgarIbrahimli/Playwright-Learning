@@ -7,9 +7,14 @@ export class CartPage {
     // Private member to hold the Page object
     private page: Page;
 
-    // Locators for the cart items and product names
+    // Locator for the cart items
     private cartItems: Locator;
+
+    // Locator for product names
     private productNames: Locator;
+
+    // Locator for cart container
+    private cartContainer: Locator;
 
     constructor(page: Page) {
 
@@ -18,8 +23,12 @@ export class CartPage {
 
         // Initializes the locator for the cart items
         this.cartItems = this.page.locator('.cart_item');
+
         // Initializes the locator for the product names
         this.productNames = this.page.locator('.inventory_item_name');
+
+        // Initializes the locator for cart container
+        this.cartContainer = this.page.locator('.cart_list');
 
     }
 
@@ -36,6 +45,14 @@ export class CartPage {
 
         // Verifies that the nth product have an exact name as expectedName
         await expect(this.productNames.nth(index)).toHaveText(expectedName);
+
+    }
+
+    // Method to verify the cart page is displayed
+    async verifyCartPageDisplayed() {
+
+        // Verifies that cart container is visible
+        await expect(this.cartContainer).toBeVisible();
 
     }
 
