@@ -31,4 +31,12 @@ export class CartPage {
 
     }
 
+    // Method to verify individual product names
+    async verifyProductname(index: number, expectedName: string) {
+
+        // Verifies that the nth product have an exact name as expectedName
+        await expect(this.productNames.nth(index)).toHaveText(expectedName);
+
+    }
+
 }

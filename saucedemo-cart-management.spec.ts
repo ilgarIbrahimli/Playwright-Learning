@@ -193,8 +193,9 @@ test('Verify individual products in the cart', async ({ page }) => {
     await expect(page.locator('.cart_item')).toHaveCount(3);  // Counts the number of cart_item classes which the container for each product in the cart, and matches it to 3
     
     // Verifies individual product names
-    await expect(page.locator('.inventory_item_name').nth(0)).toHaveText('Sauce Labs Backpack');
-    await expect(page.locator('.inventory_item_name').nth(1)).toHaveText('Sauce Labs Bike Light');
-    await expect(page.locator('.inventory_item_name').nth(2)).toHaveText('Sauce Labs Bolt T-Shirt');
+    await cartPage.verifyProductname(0, 'Sauce Labs Backpack');
+    await cartPage.verifyProductname(1, 'Sauce Labs Bike Light');
+    await cartPage.verifyProductname(2, 'Sauce Labs Bolt T-Shirt');
+    
     
 });
