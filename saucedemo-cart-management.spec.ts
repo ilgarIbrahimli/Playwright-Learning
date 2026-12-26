@@ -196,6 +196,5 @@ test('Verify individual products in the cart', async ({ page }) => {
     await cartPage.verifyProductname(0, 'Sauce Labs Backpack');
     await cartPage.verifyProductname(1, 'Sauce Labs Bike Light');
     await cartPage.verifyProductname(2, 'Sauce Labs Bolt T-Shirt');
-    
-    
+     
 });
