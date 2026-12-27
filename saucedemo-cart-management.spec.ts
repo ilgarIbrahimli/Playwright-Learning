@@ -178,9 +178,9 @@ test('Verify individual products and their prices in the cart', async ({ page })
     await inventoryPage.verifyInventoryPageDisplayed();
 
     // Adds a product to shopping cart
-    await inventoryPage.addProductToCart(0);  // Locates the first "Add to cart button" and clicks it
-    await inventoryPage.addProductToCart(1);  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
-    await inventoryPage.addProductToCart(2);  // Locates the third "Add to cart button" and clicks it. Again we use first()
+    await inventoryPage.addProductToCart(0);
+    await inventoryPage.addProductToCart(1);
+    await inventoryPage.addProductToCart(2);
 
     // Verify the cart badge displaying 3
     await inventoryPage.verifyCartBadge('3');  // Verifies the shopping cart badge contains 3
@@ -198,7 +198,7 @@ test('Verify individual products and their prices in the cart', async ({ page })
     await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
 
     // Verify that exactly three cart items are displayed
-    await expect(page.locator('.cart_item')).toHaveCount(3);  // Counts the number of cart_item classes which the container for each product in the cart, and matches it to 3
+    await cartPage.verifyCartItemsCount(3);
     
     // Verifies individual product names by passing an array of three expected product names to the method
     await cartPage.verifyProductNames([
@@ -206,13 +206,6 @@ test('Verify individual products and their prices in the cart', async ({ page })
         'Sauce Labs Bike Light',
         'Sauce Labs Bolt T-Shirt'
     ]);
-
-
-    /* Individual price verifying
-    await cartPage.verifyProductPrice(0, '$29.99');
-    await cartPage.verifyProductPrice(1, '$9.99');
-    await cartPage.verifyProductPrice(2, '$15.99');
-    */
 
     await cartPage.verifyProductPrices([
         '$29.99',
