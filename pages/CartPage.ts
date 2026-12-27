@@ -22,6 +22,9 @@ export class CartPage {
     // Locator property for product quantities
     private productQuantities: Locator;
 
+    // Locator property for remove button
+    private removeButtons: Locator;
+
     constructor(page: Page) {
 
         // Initializes the page object
@@ -41,6 +44,9 @@ export class CartPage {
 
         // Initializes the locator for quanitity
         this.productQuantities = this.page.locator('.cart_quantity');
+
+        // Initializes the locator for Remove buttons
+        this.removeButtons = this.page.getByRole('button', { name: 'Remove' });
 
     }
 
@@ -123,6 +129,11 @@ export class CartPage {
 
         }
 
+    }
+
+    // Method to remove an individual product from the cart
+    async removeProduct(index: number) {
+        await this.removeButtons.nth(index).click();
     }
 
 }

@@ -32,34 +32,38 @@ test('Verify adding a product to the cart', async ({ page }) => {
 
 test('Remove a product from the cart after adding on cart page', async ({ page }) => {
 
-    // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
+    // Creates an instance of LoginPage class
+    const loginPage = new LoginPage(page);
 
-    // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    // Navigates to intended URL
+    await loginPage.navigate();
+
+    // Login using valid credentials
+    await loginPage.login();
+
+    // Creates an instance of InventoryPage class
+    const inventoryPage = new InventoryPage(page);
 
     // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL contaning /inventory.html/
+    await inventoryPage.verifyInventoryPageDisplayed();
 
-    // Adds a product to shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+    // Adds the first product to the cart
+    await inventoryPage.addProductToCart(0);
 
     // Verifies the cart badge displaying 1
-    await expect(page.locator('.shopping_cart_badge')).toContainText('1');  // Verifies the shopping cart dabge contains 1
+    await inventoryPage.verifyCartBadge('1');
 
     // Continues checkout process
-    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+    await inventoryPage.openCart();
 
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/cart.html/);  // Chechs the URL to contain cart.html
 
-    // Removes the added item on the shopping cart
-    await page.getByRole('button', { name: 'Remove' }).click();  // Locates the "Remove" button anc clicks it
-
     // Create an instance of CartPage
     const cartPage = new CartPage(page);
+
+    // Removes the added item on the shopping cart
+    await cartPage.removeProduct(0);
 
     // Verifies the cart badge displays nothing
     await cartPage.verifyCartIsEmpty();
