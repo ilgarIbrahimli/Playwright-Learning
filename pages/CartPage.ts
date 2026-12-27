@@ -7,19 +7,19 @@ export class CartPage {
     // Private member to hold the Page object
     private page: Page;
 
-    // Locator properity for the cart items
+    // Locator property for the cart items
     private cartItems: Locator;
 
-    // Locator properity for product names
+    // Locator property for product names
     private productNames: Locator;
 
-    // Locator properity for cart container
+    // Locator property for cart container
     private cartContainer: Locator;
 
-    // Locator properity for product prices
+    // Locator property for product prices
     private productPrices: Locator;
 
-    // Locator properity for product quantities
+    // Locator property for product quantities
     private productQuantities: Locator;
 
     constructor(page: Page) {
@@ -100,7 +100,7 @@ export class CartPage {
     // Method to verify product prices
     async verifyProductPrices(expectedPrices: string[]) {
 
-        for (let i =0; i < expectedPrices.length; i++) {
+        for (let i = 0; i < expectedPrices.length; i++) {
 
             await expect(this.productPrices.nth(i)).toHaveText(expectedPrices[i]);
 
@@ -108,7 +108,7 @@ export class CartPage {
     }
 
     // Method to verify individual product quantity
-    async verifyProductQuantity(index: number, expectedQuantity: string[]) {
+    async verifyProductQuantity(index: number, expectedQuantity: string) {
 
         //Verifies that the product quantity matches its expected value
         await expect(this.productQuantities.nth(index)).toHaveText(expectedQuantity);
