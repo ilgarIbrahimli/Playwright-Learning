@@ -133,7 +133,9 @@ export class CartPage {
 
     // Method to remove an individual product from the cart
     async removeProduct(index: number) {
+
         await this.removeButtons.nth(index).click();
+        
     }
 
 }

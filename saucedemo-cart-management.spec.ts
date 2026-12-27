@@ -147,6 +147,49 @@ test('Remove a product from 3 products', async ({ page }) => {
 
 
 
+test('Remove all 3 products from the cart', async ({ page }) => {
+
+    // Navigates and logins
+    const loginPage = new LoginPage(page);
+
+    await loginPage.navigate();
+
+    await loginPage.isLoginPageDisplayed();
+
+    await loginPage.login();
+
+    // Adds products and opens cart
+    const inventoryPage = new InventoryPage(page);
+
+    await inventoryPage.addProductToCart(0);
+    await inventoryPage.addProductToCart(1);
+    await inventoryPage.addProductToCart(2);
+
+    await inventoryPage.openCart();
+
+    const cartPage = new CartPage(page);
+
+    // Verifies URL
+    await cartPage.verifyCartPageDisplayed();
+
+    // Verifies the number of "Remove" buttons
+    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(3);
+    
+    // removeProduct method uses locator properity initialized using getByRole so everyrtime it removes a product a "Remove" button diappears, so the next "Remove" button haves the index of 0 
+    await cartPage.removeProduct(0);
+    await cartPage.removeProduct(0);
+    await cartPage.removeProduct(0);
+    
+    // Verifies the cart is empty
+    await cartPage.verifyCartIsEmpty();
+
+    // verifies that no Remove buttons remains
+    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(0);
+
+});
+
+
+
 test('Verify the cart badge displays correct quantity after adding multiple products', async ({ page }) => {
 
     // Navigates to intended URL
