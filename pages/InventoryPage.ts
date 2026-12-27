@@ -87,6 +87,12 @@ export class InventoryPage {
 
     }
 
+    async verifyCartBadgeIsEmpty() {
+        
+        await expect(this.cartBadge).not.toBeVisible();
+
+    }
+
     // Method to verify the cart badge displays the expected count of items in the cart
     async verifyCartBadge(count: string) {
 

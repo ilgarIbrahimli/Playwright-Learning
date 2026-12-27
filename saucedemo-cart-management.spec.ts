@@ -77,25 +77,31 @@ test('Remove a product from the cart after adding on cart page', async ({ page }
 
 test('Remove a product from the cart on the Products page', async ({ page }) => {
 
+    // Creates an instances of LoginPage class
+    const loginPage = new LoginPage(page);
+
     // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
+    await loginPage.navigate();
 
     // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');  // Locates username field and fills it with "standard_user"
-    await page.locator('[data-test="password"]').fill('secret_sauce');  // Locates password field and fills it with "secret_sauce"
-    await page.locator('[data-test="login-button"]').click();  // Locates the Login button and clicks
+    await loginPage.login();
+
+    // Creates an instance of InventoryPage
+    const inventoryPage = new InventoryPage(page);
 
     // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL contaning /inventory.html/
+    await inventoryPage.verifyInventoryPageDisplayed();
 
     // Adds a product to shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+    await inventoryPage.addProductToCart(0);
+
+    const cartPage = new CartPage(page);
 
     // Removes a product
-    await page.getByRole('button', { name: 'Remove' }).click();  // Locates the "Remove" button and click it
+    await cartPage.removeProduct(0);
 
     // Verifies the cart badge is no longer visible
-    await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();  // Verifies the shopping cart badge contains nothing
+    await inventoryPage.verifyCartBadgeIsEmpty();
 
     // Verifies the button has changed back to "Add to cart"
     await expect(page.getByRole('button', { name: 'Add to cart' }).first()).toBeVisible();
