@@ -75,7 +75,7 @@ test('Remove a product from the cart after adding on cart page', async ({ page }
 
 
 
-test('Remove a product from the cart on the Products page', async ({ page }) => {
+test('Remove a product from the cart on the inventory page', async ({ page }) => {
 
     // Creates an instances of LoginPage class
     const loginPage = new LoginPage(page);
@@ -105,6 +105,43 @@ test('Remove a product from the cart on the Products page', async ({ page }) => 
 
     // Verifies the button has changed back to "Add to cart"
     await expect(page.getByRole('button', { name: 'Add to cart' }).first()).toBeVisible();
+
+});
+
+
+
+test('Remove a product from 3 products', async ({ page }) => {
+
+    const loginPage = new LoginPage(page);
+
+    await loginPage.navigate();
+
+    await loginPage.isLoginPageDisplayed();
+
+    await loginPage.login();
+
+
+    const inventoryPage = new InventoryPage(page);
+
+    await inventoryPage.verifyInventoryPageDisplayed();
+
+    await inventoryPage.addProductToCart(0);
+    await inventoryPage.addProductToCart(1);
+    await inventoryPage.addProductToCart(2);
+
+    await inventoryPage.openCart();
+
+
+    const cartPage = new CartPage(page);
+
+    await cartPage.removeProduct(0);
+
+    await cartPage.verifyCartItemsCount(2);
+
+    await cartPage.verifyProductNames([
+        'Sauce Labs Bike Light',
+        'Sauce Labs Bolt T-Shirt'
+    ]);
 
 });
 
