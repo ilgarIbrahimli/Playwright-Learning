@@ -301,7 +301,8 @@ test('Verify successfull checkout', async ({ page }) => {
     // Verify that exactly 2 cart items are displayed
     await expect(page.locator('.cart_item')).toHaveCount(2);
 
-    await chekoutPage2.verifyItemTotal();
+    // Verifies the item total
+    await chekoutPage2.verifyItemTotal('$39.98');
 
 });
 
