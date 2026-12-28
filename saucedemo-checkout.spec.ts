@@ -61,33 +61,56 @@ test('Verify the checkout information page', async ({ page }) => {
 
 test('Verify checkout form validation with all fields empty', async ({ page }) => {
 
-    // Navigates to intended URL, logs in
-    await login(page);
+    // Creates an instance of LoginPage class
+    const loginPage = new LoginPage(page);
 
-    // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+    // Navigates to intended URL
+    await loginPage.navigate();
 
-    // Adds a product to the shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
+    // Verifies the URL - Login page
+    await loginPage.isLoginPageDisplayed();
 
-    // Opens the shopping cart
-    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+    // Logs in using valid credentials
+    await loginPage.login();
 
+
+    // Creates an instance of InventoryPage class
+    const inventoryPage = new InventoryPage(page);
+
+    // Verifies the URL - Inventory(Products)
+    await inventoryPage.verifyInventoryPageDisplayed();
+
+    // Adds 1 product to the shopping cart
+    await inventoryPage.addProductToCart(0);
+
+    // Clicks on the cart
+    await inventoryPage.openCart();
+
+    
+    // Creates an instance of CartPage class
+    const cartPage = new CartPage(page);
+    
     // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
+    await cartPage.verifyCartPageDisplayed();
 
-    // Clicks the "Checkout" button
-    await page.getByRole('button', { name: "Checkout" }).click();  // Locates the "Checkout" button and clicks it
+    // Clicks the Checkout button
+    await cartPage.continueCheckout();
 
-    // Verifies the user is on the correct page by URL checking
-    await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
 
+    // Creates an instance of CheckoutPage class
+    const checkoutPage = new CheckoutPage(page);
+
+    // Verifies the URL - Checkout Page
+    await checkoutPage.verifyCheckoutPageDisplayed();
+
+    // Verifies that chekout information fields are visible
+    await checkoutPage.verifyCheckoutInformationFieldsDisplayed();
+    
     // Clicks on the "Continue" button
-    await page.getByRole('button', { name: 'Continue' }).click();  // Locates the "Continue" button and clicks it
+    await checkoutPage.continueCheckout();
 
     // Verifies Error message is visible anc contains specific text
-    await expect(page.locator('[data-test="error"]')).toBeVisible();  // Checks for visibility
-    await expect(page.locator('[data-test="error"]')).toContainText("Error: First Name is required");  // Checks for a required text
+    await checkoutPage.verifyErrorMessage('Error: First Name is required');
 
 });
 
