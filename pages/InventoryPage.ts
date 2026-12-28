@@ -77,7 +77,7 @@ export class InventoryPage {
     // Method to add the nth product to the cart by clicking the nth "Add to Cart" button
     async addProductToCart(index: number) {
 
-        await this.addtoCartButtons.nth(index).click();
+        await this.addToCartButtons.nth(index).click();
 
     }
 
