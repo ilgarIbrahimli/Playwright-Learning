@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { login } from './helpers/auth';
+import { CheckoutPage } from './pages/CheckoutPage';
 
 test('Verify the checkout information page', async ({ page }) => {
 
