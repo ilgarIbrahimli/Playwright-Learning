@@ -7,9 +7,9 @@ export class LoginPage {
     private page: Page;
 
     // Locators for the username input, password input, and login button
-    usernameInput: Locator;
-    passwordInput: Locator;
-    loginButton: Locator;
+    private usernameInput: Locator;
+    private passwordInput: Locator;
+    private loginButton: Locator;
 
     constructor(page: Page) {
 
@@ -23,35 +23,29 @@ export class LoginPage {
 
     }
 
-    async  login(
+    // Method to write username, password and click "Login" button
+    async  login( username: string = 'standard_user', password: string = 'secret_sauce') {
 
-        username: string = 'standard_user',
-        password: string = 'secret_sauce'
-
-    ) {
-
-        // Fills in the username and password input fields and clicks the login button
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
 
     }
 
+    // Method to verify login page elements are visible and "Login" button is enabled
     async isLoginPageDisplayed() {
         
-        // Verifies that the username input, password input, and login button are visible on the login page
         await expect(this.usernameInput).toBeVisible();
         await expect(this.passwordInput).toBeVisible();
         await expect(this.loginButton).toBeVisible();
 
-        // Verifies that the login button is enabled
         await expect(this.loginButton).toBeEnabled();
 
     }
 
+    // Method to navigate to the login page URL
     async navigate() {
         
-        // Navigates to the login page URL
         await this.page.goto('https://www.saucedemo.com/');
 
     }
