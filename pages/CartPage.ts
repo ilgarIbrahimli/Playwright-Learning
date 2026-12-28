@@ -25,6 +25,8 @@ export class CartPage {
     // Locator property for remove button
     private removeButtons: Locator;
 
+    private checkoutButton: Locator;
+
     constructor(page: Page) {
 
         // Initializes the page object
@@ -47,6 +49,8 @@ export class CartPage {
 
         // Initializes the locator for Remove buttons
         this.removeButtons = this.page.getByRole('button', { name: 'Remove' });
+
+        this.checkoutButton = this.page.getByRole('button', { name: "Checkout"});
 
     }
 
@@ -136,6 +140,10 @@ export class CartPage {
 
         await this.removeButtons.nth(index).click();
         
+    }
+
+    async continueCheckout() {
+        await this.checkoutButton.click();
     }
 
 }

@@ -1,35 +1,59 @@
 import { test, expect } from '@playwright/test'
 import { login } from './helpers/auth';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { LoginPage } from './pages/LoginPage';
+import { CartPage } from './pages/CartPage';
+import { InventoryPage } from './pages/InventoryPage';
+
+
 
 test('Verify the checkout information page', async ({ page }) => {
 
-    // Navigates to intended URL, logs in
-    await login(page);
+    // Creates an instance of LoginPage class
+    const loginPage = new LoginPage(page);
 
-    // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+    // Navigates to intended URL
+    await loginPage.navigate();
+
+    // Verifies the URL - Login page
+    await loginPage.isLoginPageDisplayed();
+
+    // Logs in using valid credentials
+    await loginPage.login();
+
+
+    // Creates an instance of InventoryPage class
+    const inventoryPage = new InventoryPage(page);
+
+    // Verifies the URL - Inventory(Products)
+    await inventoryPage.verifyInventoryPageDisplayed();
 
     // Adds 2 products to the shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the second "Add to cart button" and clicks it. We use first() cause the first button has changed it's name to "Remove"
+    await inventoryPage.addProductToCart(0);
+    await inventoryPage.addProductToCart(1);
 
-    // Continues checkout process
-    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+    // Clicks on the cart
+    await inventoryPage.openCart();
 
+
+    // Creates an instance of CartPage class
+    const cartPage = new CartPage(page);
+    
     // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
+    await cartPage.verifyCartPageDisplayed();
 
     // Clicks the Checkout button
-    await page.getByRole('button', { name: "Checkout" }).click();  // Locates the "Checkout" button and clicks it
+    await cartPage.continueCheckout();
 
-    // Verifies the user is on the correct page by URL checking
-    await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
 
-    // Verifies that these 3 fields are visible
-    await expect(page.locator('[data-test="firstName"]')).toBeVisible();  // Locates the "First Name" field and checks its visibility
-    await expect(page.locator('[data-test="lastName"]')).toBeVisible();  // Locates the "Last Name" field and checks its visibility
-    await expect(page.locator('[data-test="postalCode"]')).toBeVisible();  // Locates the "Zip/Postal Code" field and checks its visibility
+    // Creates an instance of CheckoutPage class
+    const checkoutPage = new CheckoutPage(page);
+
+    // Verifies the URL - Checkout Page
+    await checkoutPage.verifyCheckoutPageDisplayed();
+
+    // Verifies that chekout information fields are visible
+    await checkoutPage.verifyCheckoutInformationFieldsDisplayed();
 
 });
 
