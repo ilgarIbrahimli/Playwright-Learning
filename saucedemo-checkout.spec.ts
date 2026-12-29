@@ -418,11 +418,15 @@ test('Verify successful order completion', async ({ page }) => {
     // Opens the shopping cart
     await inventoryPage.openCart()
 
-    // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
+
+    // Creates an instance of CartPage class
+    const cartPage = new CartPage(page);
+
+    // Verifies the URL
+    await cartPage.verifyCartPageDisplayed();
 
     // Clicks the "Checkout" button
-    await page.getByRole('button', { name: "Checkout" }).click();  // Locates the "Checkout" button and clicks it
+    await cartPage.continueCheckout();
 
     // Verifies the user is on the correct page by URL checking
     await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
