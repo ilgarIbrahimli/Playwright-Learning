@@ -9,6 +9,8 @@ export class CheckoutPage2 {
     private itemTotal: Locator;
     private tax: Locator;
     private total: Locator;
+    private itemName: Locator;
+    private itemCount: Locator;
     private cancelButton: Locator;
     private finishButton: Locator;
 
@@ -23,11 +25,17 @@ export class CheckoutPage2 {
         this.total=this.page.locator('[data-test="total-label"]');
         this.cancelButton=this.page.getByRole('button', { name: 'Cancel' });
         this.finishButton=this.page.getByRole('button', { name: 'Finish' });
+        this.itemName=this.page.locator('.inventory_item_name');
+        this.itemCount=this.page.locator('.cart_item');
 
     }
 
     async verifyCheckoutPage2Displayed() {
         await expect(this.page).toHaveURL(/checkout-step-two.html/);
+    }
+
+    async verifyItemName(index: number, expectedValue: string) {
+        for (let i=0; i < await expect(this.itemName).toHaveText(expectedValue);
     }
 
     async verifyPaymentInformation() {
@@ -48,6 +56,10 @@ export class CheckoutPage2 {
 
     async verifyTotal(totalValue: string) {
         await expect(this.total).toHaveText(totalValue);
+    }
+
+    async countProducts(expectedValue: number) {
+        await expect(this.itemCount).toHaveCount(expectedValue);
     }
 
     async cancelCheckout() {

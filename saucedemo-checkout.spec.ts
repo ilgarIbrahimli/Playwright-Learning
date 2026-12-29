@@ -310,49 +310,80 @@ test('Verify successfull checkout', async ({ page }) => {
 
 test('Verify checkout overview details', async ({ page }) => {
 
-    // Navigates to intended URL, logs in
-    await login(page);
+    // Creates an instance of LoginPage class
+    const loginPage = new LoginPage(page);
 
-    // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+    // Navigates to intended URL
+    await loginPage.navigate();
 
+    // Verifies the URL
+    await loginPage.isLoginPageDisplayed();
+
+    // Logs in using valid credentials
+    await loginPage.login();
+    
+
+    // Creates an instance of InventoryPage class
+    const inventoryPage = new InventoryPage(page);
+
+    // Verifies the URL
+    await inventoryPage.verifyInventoryPageDisplayed();
+    
     // Adds 2 products to the shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it, cause the first button changed to "Remove"
+    await inventoryPage.addProductToCart(0);
+    await inventoryPage.addProductToCart(1);
 
     // Opens the shopping cart
-    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+    await inventoryPage.openCart();
 
-    // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
+
+    // Creates an instance of CartPage class
+    const cartPage = new CartPage(page);
+
+    // Verifies the URL
+    await cartPage.verifyCartPageDisplayed();
 
     // Clicks the "Checkout" button
-    await page.getByRole('button', { name: "Checkout" }).click();  // Locates the "Checkout" button and clicks it
+    await cartPage.continueCheckout();
+
+
+    // Creates an instance of CheckoutPage class
+    const checkoutPage = new CheckoutPage(page);
 
     // Verifies the user is on the correct page by URL checking
-    await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
+    await checkoutPage.verifyCheckoutPageDisplayed();
+
+    // Verifies that all information fields are visible
+    await checkoutPage.verifyCheckoutInformationFieldsDisplayed();
 
     // Fills all fields "First Name" and "Last Name", "Postal Code"
-    await page.locator('[data-test="firstName"]').fill('John');  // Fills "John" in the "First Name" field
-    await page.locator('[data-test="lastName"]').fill('Smith');  // Fills "Smith" in the "Last Name" field
-    await page.locator('[data-test="postalCode"]').fill('AZ1000');  // Fills "AZ1000" in the "Postal Code" field
+    await checkoutPage.fillCheckoutInformation('John', 'Smith', 'AZ1000');
 
     // Clicks on the "Continue" button
-    await page.getByRole('button', { name: 'Continue' }).click();  // Locates the "Continue" button and clicks it
+    await checkoutPage.continueCheckout();
 
-    // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/checkout-step-two.html/);  // Checks the URL to contain "checkout-step-two.html"
+
+    // Creates an instance of CheckoutPage2
+    const chekoutPage2 = new CheckoutPage2(page);
+
+    // Verifies the URL
+    await chekoutPage2.verifyCheckoutPage2Displayed();
+
+    // Verify that exactly 2 cart items are displayed
+    await expect(page.locator('.cart_item')).toHaveCount(2);
+
+    // Verifies the item total
+    await chekoutPage2.verifyItemTotal('$39.98');
+
+    // Verifies the total price
+    await chekoutPage2.verifyTotal('43.18')
 
     // Verifies individual product names
-    await expect(page.locator('.inventory_item_name').nth(0)).toHaveText('Sauce Labs Backpack');
-    await expect(page.locator('.inventory_item_name').nth(1)).toHaveText('Sauce Labs Bike Light');
+    await chekoutPage2.verifyItemName('Sauce Labs Backpack');
+    await chekoutPage2.verifyItemName('Sauce Labs Bike Light');
 
     // Verifies the number of products
-    await expect(page.locator('.cart_item')).toHaveCount(2);  // Checks the number of products to be 2
-
-    // Verifies the item total and total price
-    await expect(page.locator('[data-test="subtotal-label"]')).toContainText('$39.98');  // Checks item total to be "$39.98"
-    await expect(page.locator('[data-test="total-label"]')).toContainText('$43.18');  // Checks item total to be "$43.18"
+    await chekoutPage2.countProducts(2);
 
 });
 
