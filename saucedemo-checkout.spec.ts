@@ -392,8 +392,17 @@ test('Verify checkout overview details', async ({ page }) => {
 
 test('Verify successful order completion', async ({ page }) => {
 
-    // Navigates to intended URL, logs in
-    await login(page);
+    // Creates an instance of LoginPage class
+    const loginPage = new LoginPage(page);
+
+    // Navigates to intended URL
+    await loginPage.navigate();
+
+    // Verifies the URL
+    await loginPage.isLoginPageDisplayed();
+
+    // Logs in using valid credentials
+    await loginPage.login();
 
     // Verifies the user is on the products page
     await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
