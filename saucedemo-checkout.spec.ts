@@ -416,7 +416,7 @@ test('Verify successful order completion', async ({ page }) => {
     await inventoryPage.addProductToCart(1);
 
     // Opens the shopping cart
-    await inventoryPage.openCart()
+    await inventoryPage.openCart();
 
 
     // Creates an instance of CartPage class
@@ -429,11 +429,11 @@ test('Verify successful order completion', async ({ page }) => {
     await cartPage.continueCheckout();
 
 
-    // Craeates an instance of CheckoutPage class
+    // Creates an instance of CheckoutPage class
     const checkoutPage = new CheckoutPage(page);
 
     // Verifies the URL
-    checkoutPage.verifyCheckoutInformationFieldsDisplayed
+    await checkoutPage.verifyCheckoutInformationFieldsDisplayed();
 
     // Fills all fields "First Name" and "Last Name", "Postal Code"
     await checkoutPage.fillCheckoutInformation('John', 'Doe', 'AZ1000');
