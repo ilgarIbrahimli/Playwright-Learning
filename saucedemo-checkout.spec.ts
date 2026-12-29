@@ -428,16 +428,18 @@ test('Verify successful order completion', async ({ page }) => {
     // Clicks the "Checkout" button
     await cartPage.continueCheckout();
 
-    // Verifies the user is on the correct page by URL checking
-    await expect(page).toHaveURL(/checkout-step-one.html/);  // Checks the URL to contain "checkout-step-one.html"
+
+    // Craeates an instance of CheckoutPage class
+    const checkoutPage = new CheckoutPage(page);
+
+    // Verifies the URL
+    checkoutPage.verifyCheckoutInformationFieldsDisplayed
 
     // Fills all fields "First Name" and "Last Name", "Postal Code"
-    await page.locator('[data-test="firstName"]').fill('John');  // Fills "John" in the "First Name" field
-    await page.locator('[data-test="lastName"]').fill('Smith');  // Fills "Smith" in the "Last Name" field
-    await page.locator('[data-test="postalCode"]').fill('AZ1000');  // Fills "AZ1000" in the "Postal Code" field
+    await checkoutPage.fillCheckoutInformation('John', 'Doe', 'AZ1000');
 
     // Clicks on the "Continue" button
-    await page.getByRole('button', { name: 'Continue' }).click();  // Locates the "Continue" button and clicks it
+    await checkoutPage.continueCheckout();
 
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/checkout-step-two.html/);  // Checks the URL to contain "checkout-step-two.html"
