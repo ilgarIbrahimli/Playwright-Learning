@@ -4,26 +4,7 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { LoginPage } from './pages/LoginPage';
 import { CartPage } from './pages/CartPage';
 import { InventoryPage } from './pages/InventoryPage';
-
-class CheckoutPage2 {
-    constructor(private page: Page) {}
-
-    async verifyCheckoutPage2Displayed() {
-        await expect(this.page).toHaveURL(/checkout-step-two.html/);
-    }
-
-    async verifyItemTotal(expectedTotal: string) {
-        await expect(this.page.locator('[data-test="subtotal-label"]')).toContainText(expectedTotal);
-    }
-
-    async verifyTotal(expectedTotal: string) {
-        await expect(this.page.locator('[data-test="total-label"]')).toContainText(expectedTotal);
-    }
-
-    async countProducts(expectedCount: number) {
-        await expect(this.page.locator('.cart_item')).toHaveCount(expectedCount);
-    }
-}
+import { CheckoutPage2 } from './pages/CheckoutPage2';
 
 
 
@@ -382,28 +363,28 @@ test('Verify checkout overview details', async ({ page }) => {
 
 
     // Creates an instance of CheckoutPage2
-    const chekoutPage2 = new CheckoutPage2(page);
+    const checkoutPage2 = new CheckoutPage2(page);
 
     // Verifies the URL
-    await chekoutPage2.verifyCheckoutPage2Displayed();
+    await checkoutPage2.verifyCheckoutPage2Displayed();
 
     // Verify that exactly 2 cart items are displayed
     await expect(page.locator('.cart_item')).toHaveCount(2);
 
     // Verifies the item total
-    await chekoutPage2.verifyItemTotal('$39.98');
+    await checkoutPage2.verifyItemTotal('$39.98');
 
     // Verifies the total price
-    await chekoutPage2.verifyTotal('43.18')
+    await checkoutPage2.verifyTotal('43.18');
 
-    /*
     // Verifies individual product names
-    await chekoutPage2.verifyItemName('Sauce Labs Backpack');
-    await chekoutPage2.verifyItemName('Sauce Labs Bike Light');
-    */
-
+    await checkoutPage2.verifyItemNames([
+        'Sauce Labs Backpack',
+        'Sauce Labs Bike Light'
+    ]);
+    
     // Verifies the number of products
-    await chekoutPage2.countProducts(2);
+    await checkoutPage2.countProducts(2);
 
 });
 
