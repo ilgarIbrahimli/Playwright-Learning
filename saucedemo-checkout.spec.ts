@@ -404,15 +404,19 @@ test('Verify successful order completion', async ({ page }) => {
     // Logs in using valid credentials
     await loginPage.login();
 
-    // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+
+    // Creates an instance of InventoryPage class
+    const inventoryPage = new InventoryPage(page);
+
+    // Verifies the URL
+    await inventoryPage.verifyInventoryPageDisplayed();
 
     // Adds 2 products to the shopping cart
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it
-    await page.getByRole('button', { name: 'Add to cart'}).first().click();  // Locates the first "Add to cart button" and clicks it, cause the first button changed to "Remove"
+    await inventoryPage.addProductToCart(0);
+    await inventoryPage.addProductToCart(1);
 
     // Opens the shopping cart
-    await page.locator('[data-test="shopping-cart-link"]').click();  // Clicks on the shopping cart button to continue checkout
+    await inventoryPage.openCart()
 
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/cart.html/);  // Checks the URL to contain cart.html
