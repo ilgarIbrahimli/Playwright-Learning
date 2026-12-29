@@ -441,11 +441,15 @@ test('Verify successful order completion', async ({ page }) => {
     // Clicks on the "Continue" button
     await checkoutPage.continueCheckout();
 
+
+    // Creates an instance of CheckoutPage2 class
+    const checkoutPage2 = new CheckoutPage2(page);
+
     // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/checkout-step-two.html/);  // Checks the URL to contain "checkout-step-two.html"
+    await checkoutPage2.verifyCheckoutPage2Displayed();
 
     // Clicks on the "Finish" button
-    await page.getByRole('button', { name: 'Finish' }).click();  // Locates the "Finish" button and clicks it
+    await checkoutPage2.finishCheckout();
 
     // Verifies the user is on the correct page
     await expect(page).toHaveURL(/checkout-complete.html/);  // Checks the URL to contain "checkout-complete.html"
