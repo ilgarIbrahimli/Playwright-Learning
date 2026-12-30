@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-export class CheckoutPage2 {
+export class CheckoutOverviewPage {
 
     private page: Page;
 

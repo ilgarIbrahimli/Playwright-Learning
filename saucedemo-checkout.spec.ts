@@ -1,11 +1,10 @@
 import { test, expect, Page } from '@playwright/test'
-import { login } from './helpers/auth';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { LoginPage } from './pages/LoginPage';
 import { CartPage } from './pages/CartPage';
 import { InventoryPage } from './pages/InventoryPage';
-import { CheckoutPage2 } from './pages/CheckoutPage2';
 import { CheckoutCompletePage } from './pages/CheckoutCompletePage';
+import { CheckoutOverviewPage } from './pages/CheckoutOverviewPage';
 
 
 
@@ -293,16 +292,16 @@ test('Verify successfull checkout', async ({ page }) => {
 
 
     // Creates an instance of CheckoutPage2
-    const chekoutPage2 = new CheckoutPage2(page);
+    const checkoutOverviewPage = new CheckoutOverviewPage(page);
 
     // Verifies the URL
-    await chekoutPage2.verifyCheckoutPage2Displayed();
+    await checkoutOverviewPage.verifyCheckoutPage2Displayed();
 
     // Verify that exactly 2 cart items are displayed
     await expect(page.locator('.cart_item')).toHaveCount(2);
 
     // Verifies the item total
-    await chekoutPage2.verifyItemTotal('$39.98');
+    await checkoutOverviewPage.verifyItemTotal('$39.98');
 
 });
 
@@ -364,7 +363,7 @@ test('Verify checkout overview details', async ({ page }) => {
 
 
     // Creates an instance of CheckoutPage2
-    const checkoutPage2 = new CheckoutPage2(page);
+    const checkoutPage2 = new CheckoutOverviewPage(page);
 
     // Verifies the URL
     await checkoutPage2.verifyCheckoutPage2Displayed();
@@ -444,13 +443,13 @@ test('Verify successful order completion', async ({ page }) => {
 
 
     // Creates an instance of CheckoutPage2 class
-    const checkoutPage2 = new CheckoutPage2(page);
+    const checkoutOverviewPage = new CheckoutOverviewPage(page);
 
     // Verifies the user is on the correct page
-    await checkoutPage2.verifyCheckoutPage2Displayed();
+    await checkoutOverviewPage.verifyCheckoutPage2Displayed();
 
     // Clicks on the "Finish" button
-    await checkoutPage2.finishCheckout();
+    await checkoutOverviewPage.finishCheckout();
 
 
     // Creates an instance of CheckoutCompletePage class
