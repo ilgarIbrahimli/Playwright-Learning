@@ -34,9 +34,9 @@ export class CheckoutPage2 {
         await expect(this.page).toHaveURL(/checkout-step-two.html/);
     }
 
-    async verifyItemNames(expectedValue: string[]) {
-        for (let i=0; i < 2; i++) {
-            await expect(this.itemName.nth(i)).toHaveText(expectedValue[i]);
+    async verifyItemNames(expectedNames: string[]) {
+        for (let i=0; i < expectedNames.length; i++) {
+            await expect(this.itemName.nth(i)).toHaveText(expectedNames[i]);
         }
     }
 
