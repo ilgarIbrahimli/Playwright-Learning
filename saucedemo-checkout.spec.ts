@@ -295,7 +295,7 @@ test('Verify successfull checkout', async ({ page }) => {
     const checkoutOverviewPage = new CheckoutOverviewPage(page);
 
     // Verifies the URL
-    await checkoutOverviewPage.verifyCheckoutPage2Displayed();
+    await checkoutOverviewPage.verifyCheckoutOverviewPageDisplayed();
 
     // Verify that exactly 2 cart items are displayed
     await expect(page.locator('.cart_item')).toHaveCount(2);
@@ -366,7 +366,7 @@ test('Verify checkout overview details', async ({ page }) => {
     const checkoutPage2 = new CheckoutOverviewPage(page);
 
     // Verifies the URL
-    await checkoutPage2.verifyCheckoutPage2Displayed();
+    await checkoutPage2.verifyCheckoutOverviewPageDisplayed();
 
     // Verify that exactly 2 cart items are displayed
     await expect(page.locator('.cart_item')).toHaveCount(2);
@@ -446,7 +446,7 @@ test('Verify successful order completion', async ({ page }) => {
     const checkoutOverviewPage = new CheckoutOverviewPage(page);
 
     // Verifies the user is on the correct page
-    await checkoutOverviewPage.verifyCheckoutPage2Displayed();
+    await checkoutOverviewPage.verifyCheckoutOverviewPageDisplayed();
 
     // Clicks on the "Finish" button
     await checkoutOverviewPage.finishCheckout();
