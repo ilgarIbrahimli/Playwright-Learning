@@ -30,7 +30,7 @@ export class CheckoutOverviewPage {
 
     }
 
-    async verifyCheckoutPage2Displayed() {
+    async verifyCheckoutOverviewPageDisplayed() {
         await expect(this.page).toHaveURL(/checkout-step-two.html/);
     }
 
@@ -52,16 +52,16 @@ export class CheckoutOverviewPage {
         await expect(this.itemTotal).toContainText(expectedValue);
     }
     
-    async verifyTax(taxValue: string) {
-        await expect(this.tax).toHaveText(taxValue);
+    async verifyTax(expectedTax: string) {
+        await expect(this.tax).toHaveText(expectedTax);
     }
 
-    async verifyTotal(totalValue: string) {
-        await expect(this.total).toContainText(totalValue);
+    async verifyTotal(expectedTotal: string) {
+        await expect(this.total).toContainText(expectedTotal);
     }
 
-    async countProducts(expectedValue: number) {
-        await expect(this.itemCount).toHaveCount(expectedValue);
+    async countProducts(expectedCount: number) {
+        await expect(this.itemCount).toHaveCount(expectedCount);
     }
 
     async cancelCheckout() {
