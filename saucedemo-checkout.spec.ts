@@ -5,6 +5,7 @@ import { LoginPage } from './pages/LoginPage';
 import { CartPage } from './pages/CartPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { CheckoutPage2 } from './pages/CheckoutPage2';
+import { CheckoutCompletePage } from './pages/CheckoutCompletePage';
 
 
 
@@ -451,13 +452,23 @@ test('Verify successful order completion', async ({ page }) => {
     // Clicks on the "Finish" button
     await checkoutPage2.finishCheckout();
 
-    // Verifies the user is on the correct page
-    await expect(page).toHaveURL(/checkout-complete.html/);  // Checks the URL to contain "checkout-complete.html"
+
+    // Creates an instance of CheckoutCompletePage class
+    const checkoutComplete = new CheckoutCompletePage(page);
+
+    // Verifies the URL
+    await checkoutComplete.verifyCheckoutCompletePageDisplayed();
 
     // Verifies the confirmation heading
-    await expect(page.locator('[data-test="complete-header"]')).toHaveText('Thank you for your order!');  // Checks for having required text
+    await checkoutComplete.verifyOrderConfirmation();
 
     // Verifies the confirmation message
-    await expect(page.locator('[data-test="complete-text"]')).toHaveText('Your order has been dispatched, and will arrive just as fast as the pony can get there!');  // Checks for having required text
+    await checkoutComplete.verifyOrderConfirmationText();
+
+    // Clicks on the "Back Home" button
+    await checkoutComplete.returnToProducts();
+
+    // Verifies that the user is back on inventory page
+    await inventoryPage.verifyInventoryPageDisplayed();
 
 });
