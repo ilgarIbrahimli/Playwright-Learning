@@ -114,26 +114,32 @@ test('Verify removing a product from cart from product details page', async ({ p
     // Login using valid credentials:
     await loginPage.login();
 
-    // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);  // Verifies the URL to contain /inventory.html/
+
+    const inventoryPage = new InventoryPage(page);
+
+    // Verifies the URL
+    await inventoryPage.verifyInventoryPageDisplayed();
 
     // Clicks on the first product name - Sauce Labs Backpack 
-    await page.locator('[data-test="inventory-item-name"]').first().click();
+    await inventoryPage.openProductDetails('Sauce Labs Backpack');
 
-    // Verify the user is on the correct page
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+
+    const productDetailsPage = new ProductDetailsPage(page);
+
+    // Verify the URL
+    await productDetailsPage.verifyProductDetailsPageDisplayed();
 
     // Clicks on the "Add to cart" button
-    await page.getByRole('button', { name: 'Add to cart' }).click();
+    await productDetailsPage.addToCart();
 
     // Verify that the button changes to Remove
-    await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
+    await productDetailsPage.verifyButtonChangedToRemove();
 
     // Verify that the shopping cart badge displays 1
-    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+    await productDetailsPage.verifyShoppingCartBadge('1');
 
     // Clicks on the "Remove" button
-    await page.getByRole('button', { name: 'Remove' }).click();
+    await productDetailsPage.removeFromCart();
 
     // Verify that the button changes to "Add to cart"
     await expect(page.getByRole('button', { name: 'Add to cart' })).toBeVisible();
