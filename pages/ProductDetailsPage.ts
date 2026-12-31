@@ -55,4 +55,8 @@ export class ProductDetailsPage {
         await this.shoppingCartIcon.click();
     }
 
+    async goBackToProducts() {
+        await this.backToProductsButton.click();
+    }
+
 }
