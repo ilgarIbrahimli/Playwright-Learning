@@ -9,6 +9,7 @@ export class ProductDetailsPage {
     private addToCartButton: Locator;
     private backToProductsButton: Locator;
     private removeButton: Locator;
+    private shoppingCartBadge: Locator;
 
     constructor(page: Page) {
 
@@ -20,6 +21,7 @@ export class ProductDetailsPage {
         this.addToCartButton=this.page.getByRole('button', { name: 'Add to cart' });
         this.backToProductsButton=this.page.getByRole('button', { name: 'Back to products' });
         this.removeButton=this.page.getByRole('button', { name: 'Remove' });
+        this.shoppingCartBadge=this.page.locator('.shopping_cart_badge');
 
     }
 
@@ -41,6 +43,10 @@ export class ProductDetailsPage {
 
     async verifyButtonChangedToRemove() {
         await expect(this.removeButton).toBeVisible();
+    }
+
+    async verifyShoppingCartBadge(expectedValue: string) {
+        await expect(this.shoppingCartBadge).toHaveText(expectedValue);
     }
 
 }

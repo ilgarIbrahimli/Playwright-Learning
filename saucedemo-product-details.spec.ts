@@ -82,7 +82,7 @@ test('Verify adding a product to cart from product details page', async ({ page 
     await productDetailsPage.verifyButtonChangedToRemove();
 
     // Verify that the shopping cart badge displays 1
-    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+    await productDetailsPage.verifyShoppingCartBadge('1');
 
     // Navigate to the shopping cart
     await page.locator('[data-test="shopping-cart-link"]').click();
