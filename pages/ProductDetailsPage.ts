@@ -8,6 +8,7 @@ export class ProductDetailsPage {
     private price: Locator;
     private addToCartButton: Locator;
     private backToProductsButton: Locator;
+    private removeButton: Locator;
 
     constructor(page: Page) {
 
@@ -18,6 +19,7 @@ export class ProductDetailsPage {
         this.price=this.page.locator('[data-test="inventory-item-price"]');
         this.addToCartButton=this.page.getByRole('button', { name: 'Add to cart' });
         this.backToProductsButton=this.page.getByRole('button', { name: 'Back to products' });
+        this.removeButton=this.page.getByRole('button', { name: 'Remove' });
 
     }
 
@@ -35,6 +37,10 @@ export class ProductDetailsPage {
 
     async proceedToCart() {
         await this.addToCartButton.click();
+    }
+
+    async verifyButtonChangedToRemove() {
+        await expect(this.removeButton).toBeVisible();
     }
 
 }
