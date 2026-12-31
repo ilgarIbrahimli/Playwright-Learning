@@ -3,6 +3,7 @@ import { login } from './helpers/auth';
 import { LoginPage } from './pages/LoginPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
+import { CartPage } from './pages/CartPage';
 
 
 
@@ -87,8 +88,11 @@ test('Verify adding a product to cart from product details page', async ({ page 
     // Navigate to the shopping cart
     await productDetailsPage.proceedToCart();
 
+
+    const cartPage = new CartPage(page);
+
     // Verify URL 
-    await expect(page).toHaveURL(/cart.html/);
+    await cartPage.verifyCartPageDisplayed();
 
     // Verify that Sauce Labs Backpack is present in the cart
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
