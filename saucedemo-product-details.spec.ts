@@ -411,43 +411,52 @@ test('Verify product details page after navigating back and forth', async ({ pag
 
 test('Verify the cart badge updates when adding products from different product-details pages', async ({ page }) => {
 
+
+    const loginPage = new LoginPage(page);
+
     // Navigates to intended URL
-    await page.goto('https://www.saucedemo.com/');
+    await loginPage.navigate();
+
+    await loginPage.isLoginPageDisplayed();
 
     // Login using valid credentials:
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
+    await loginPage.login();
+
+
+    const inventoryPage = new InventoryPage(page);
 
     // Verifies the user is on the products page
-    await expect(page).toHaveURL(/inventory.html/);
+    await inventoryPage.verifyInventoryPageDisplayed();
 
     // Clicks on the first product name - Sauce Labs Backpack
-    await page.locator('[data-test="inventory-item-name"]').first().click();
+    await inventoryPage.openProductDetails('Sauce Labs Backpack');
+
+
+    const productDetailsPage = new ProductDetailsPage(page);
 
     // Verify the user is on the correct page
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+    await productDetailsPage.verifyProductDetailsPageDisplayed();
 
     // Clicks on the "Add to cart" button
-    await page.getByRole('button', { name: 'Add to cart' }).click();
+    await productDetailsPage.addToCart();
 
     // Verify that the shopping cart badge displays 1
-    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+    await productDetailsPage.verifyShoppingCartBadge('1');
 
     // Clicks on the "Back to products" button
-    await page.getByRole('button', { name: 'Back to products'}).click();
+    await productDetailsPage.goBackToProducts();
 
     // Clicks on the second product name - Sauce Labs Bike Light
-    await page.locator('[data-test="inventory-item-name"]').nth(1).click();
+    await inventoryPage.openProductDetails('Sauce Labs Bike Light');
 
-    // Verify the user is on the correct page
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=0');
+    // Verify the URL
+    await productDetailsPage.verifyProductDetailsPageDisplayed();
 
     // Clicks on the "Add to cart" button
-    await page.getByRole('button', { name: 'Add to cart' }).click();
+    await productDetailsPage.addToCart(); 
 
     // Verify that the shopping cart badge displays 2
-    await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
+    await productDetailsPage.verifyShoppingCartBadge('2');
 
 });
 
