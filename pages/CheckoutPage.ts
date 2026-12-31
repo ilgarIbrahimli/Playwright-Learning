@@ -35,6 +35,7 @@ export class CheckoutPage {
         await expect(this.lastNameInput).toBeVisible();
         await expect(this.postalCodeInput).toBeVisible();
     }
+
     // Method to fill checkout information fields 
     async fillCheckoutInformation(
         firstName: string,
@@ -45,11 +46,18 @@ export class CheckoutPage {
         await this.lastNameInput.fill(lastName);
         await this.postalCodeInput.fill(postalCode);
     }
+
     // Method to continue checkout process
     async continueCheckout() {
         await this.continueButton.click();
     }
 
+    // Method to cancel checkout process
+    async cancelCheckout() {
+        await this.cancelButton.click();
+    }
+
+    // Method to verify error message
     async verifyErrorMessage(expectedMessage: string) {
         await expect(this.errorMessage).toBeVisible();
         await expect(this.errorMessage).toContainText(expectedMessage);
