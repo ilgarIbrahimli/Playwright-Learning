@@ -76,7 +76,7 @@ test('Verify adding a product to cart from product details page', async ({ page 
     await productDetailsPage.verifyProductDetailsPageDisplayed();
 
     // Clicks on the "Add to cart" button
-    await page.getByRole('button', { name: 'Add to cart' }).click();
+    await productDetailsPage.proceedToCart();
 
     // Verify that the button changes to Remove
     await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
@@ -92,9 +92,7 @@ test('Verify adding a product to cart from product details page', async ({ page 
 
     // Verify that Sauce Labs Backpack is present in the cart
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
-
-    */
-
+    
 });
 
 

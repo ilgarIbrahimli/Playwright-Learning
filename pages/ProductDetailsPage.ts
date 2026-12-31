@@ -33,4 +33,8 @@ export class ProductDetailsPage {
         await expect(this.productDetails).toHaveText(expectedDetails);
     }
 
+    async proceedToCart() {
+        await this.addToCartButton.click();
+    }
+
 }
