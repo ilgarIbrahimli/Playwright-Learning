@@ -50,7 +50,7 @@ export class CartPage {
         // Initializes the locator for Remove buttons
         this.removeButtons = this.page.getByRole('button', { name: 'Remove' });
 
-        this.checkoutButton = this.page.getByRole('button', { name: "Checkout"});
+        this.checkoutButton = this.page.getByRole('button', { name: 'Checkout'});
 
     }
 
