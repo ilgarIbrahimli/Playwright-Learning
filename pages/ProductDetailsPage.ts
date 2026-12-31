@@ -21,4 +21,12 @@ export class ProductDetailsPage {
 
     }
 
+    async verifyProductDetailsPageDisplayed() {
+        await expect(this.page).toHaveURL(/inventory-item.html/);
+    }
+
+    async verifyProductName(expectedName: string) {
+        await expect(this.productName).toHaveText(expectedName);
+    }
+
 }

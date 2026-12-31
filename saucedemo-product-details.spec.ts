@@ -2,6 +2,7 @@ import {test, expect} from '@playwright/test';
 import { login } from './helpers/auth';
 import { LoginPage } from './pages/LoginPage';
 import { InventoryPage } from './pages/InventoryPage';
+import { ProductDetailsPage } from './pages/ProductDetailsPage';
 
 
 
@@ -68,8 +69,12 @@ test('Verify adding a product to cart from product details page', async ({ page 
     // Clicks on the first product name - Sauce Labs Backpack 
     await inventoryPage.openProductDetails('Sauce Labs Backpack');
 
-    // Verify the user is on the correct page
     
+    const productDetailsPage = new ProductDetailsPage(page);
+
+    // Verify the URL
+    await productDetailsPage.verifyProductDetailsPageDisplayed();
+        
 
     // Clicks on the "Add to cart" button
     await page.getByRole('button', { name: 'Add to cart' }).click();
