@@ -76,7 +76,7 @@ test('Verify adding a product to cart from product details page', async ({ page 
     await productDetailsPage.verifyProductDetailsPageDisplayed();
 
     // Clicks on the "Add to cart" button
-    await productDetailsPage.proceedToCart();
+    await productDetailsPage.addToCart();
 
     // Verify that the button changes to Remove
     await productDetailsPage.verifyButtonChangedToRemove();
