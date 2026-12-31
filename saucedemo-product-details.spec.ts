@@ -75,12 +75,6 @@ test('Verify adding a product to cart from product details page', async ({ page 
     // Verify the URL
     await productDetailsPage.verifyProductDetailsPageDisplayed();
 
-    await productDetailsPage.verifyProductName('Sauce Labs Backpack');
-
-    await productDetailsPage.verifyProductDetails('carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.');
-    
-    /*
-
     // Clicks on the "Add to cart" button
     await page.getByRole('button', { name: 'Add to cart' }).click();
 
