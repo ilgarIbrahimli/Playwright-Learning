@@ -29,4 +29,8 @@ export class ProductDetailsPage {
         await expect(this.productName).toHaveText(expectedName);
     }
 
+    async verifyProductDetails(expectedDetails: string) {
+        await expect(this.productDetails).toHaveText(expectedDetails);
+    }
+
 }
