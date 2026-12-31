@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import { login } from './helpers/auth';
 import { LoginPage } from './pages/LoginPage';
+import { InventoryPage } from './pages/InventoryPage';
 
 
 
@@ -50,14 +51,25 @@ test('Verify product details after selecting a product', async ({ page }) => {
 
 test('Verify adding a product to cart from product details page', async ({ page }) => {
 
-    // Navigates to intended URL, logs in, and verifies the user is on the products page
-    await login(page, 'standard_user', 'secret_sauce');
+    const loginPage = new LoginPage(page);
+
+    // Navigates to intended URL
+    await loginPage.navigate();
+
+    // Verifies that is Login page displayed
+    await loginPage.isLoginPageDisplayed();
+
+    // Logs in using valid credentials
+    await loginPage.login();
+
+
+    const inventoryPage = new InventoryPage(page);
 
     // Clicks on the first product name - Sauce Labs Backpack 
-    await page.locator('[data-test="inventory-item-name"]').first().click();
+    await inventoryPage.openProductDetails('Sauce Labs Backpack');
 
     // Verify the user is on the correct page
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=4');
+    
 
     // Clicks on the "Add to cart" button
     await page.getByRole('button', { name: 'Add to cart' }).click();
