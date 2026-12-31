@@ -35,4 +35,10 @@ export class CheckoutCompletePage {
         await this.backHomeButton.click();
     }
 
+    async proceedPDFDocumentGeneration() {
+        await this.generatePDFOrderButton.click();
+    }
+
+    
+
 }
