@@ -12,6 +12,7 @@ export class InventoryPage {
     private addToCartButtons: Locator;
     private cartBadge: Locator;
     private shoppingCartLink: Locator;
+    private itemName: Locator;
 
     // Constructor to initialize the InventoryPage class with the Page object and locators
     constructor(page: Page) {
@@ -36,6 +37,8 @@ export class InventoryPage {
 
         // Initializes the locator for the shopping cart link
         this.shoppingCartLink = this.page.locator('[data-test="shopping-cart-link"]');
+
+        this.itemName=this.page.locator('[data-test="inventory-item-name"]');
 
     }
 
@@ -99,6 +102,11 @@ export class InventoryPage {
     async openCart() {
 
         await this.shoppingCartLink.click();
+    }
+
+    // Method to click on a product name
+    async openProductDetails(expectedItem: string) {
+        await this.itemName.filter({ hasText: expectedItem }).click();
     }
 
 }
