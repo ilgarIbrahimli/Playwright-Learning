@@ -24,7 +24,7 @@ export class LoginPage {
     }
 
     // Method to write username, password and click "Login" button
-    async  login( username: string = 'standard_user', password: string = 'secret_sauce') {
+    async  login( username: string='standard_user', password: string='secret_sauce') {
 
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
