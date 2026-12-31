@@ -24,7 +24,7 @@ export class ProductDetailsPage {
         this.removeButton=this.page.getByRole('button', { name: 'Remove' });
         this.shoppingCartBadge=this.page.locator('.shopping_cart_badge');
         this.shoppingCartIcon=this.page.locator('[data-test="shopping-cart-link"]');
-
+    
     }
 
     async verifyProductDetailsPageDisplayed() {
@@ -45,6 +45,10 @@ export class ProductDetailsPage {
 
     async verifyButtonChangedToRemove() {
         await expect(this.removeButton).toBeVisible();
+    }
+
+    async removeFromCart() {
+        await this.removeButton.click();
     }
 
     async verifyShoppingCartBadge(expectedValue: string) {
