@@ -142,19 +142,22 @@ test('Verify removing a product from cart from product details page', async ({ p
     await productDetailsPage.removeFromCart();
 
     // Verify that the button changes to "Add to cart"
-    await expect(page.getByRole('button', { name: 'Add to cart' })).toBeVisible();
+    await productDetailsPage.verifyButtonChangedToAddToCart();
 
     // Verify the shopping cart badge is no longer visible
-    await expect(page.locator('.shopping_cart_badge')).not.toBeVisible();
+    await productDetailsPage.verifyShoppingCartBadgeNotVisible();
 
     // Open the shopping cart
-    await page.locator('[data-test="shopping-cart-link"]').click();
+    await productDetailsPage.proceedToCart();
+
+
+    const cartPage = new CartPage(page);
 
     // Verify URL 
-    await expect(page).toHaveURL(/cart.html/);
+    await cartPage.verifyCartPageDisplayed();
 
     // Verify that the cart contains zero products
-    await expect(page.locator('.cart_item')).toHaveCount(0);
+    await cartPage.verifyCartItemsCount(0);
 
 });
 
