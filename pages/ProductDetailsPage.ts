@@ -51,4 +51,8 @@ export class ProductDetailsPage {
         await expect(this.shoppingCartBadge).toHaveText(expectedValue);
     }
 
+    async proceedToCart() {
+        await this.shoppingCartIcon.click();
+    }
+
 }

@@ -85,7 +85,7 @@ test('Verify adding a product to cart from product details page', async ({ page 
     await productDetailsPage.verifyShoppingCartBadge('1');
 
     // Navigate to the shopping cart
-    await page.locator('[data-test="shopping-cart-link"]').click();
+    await productDetailsPage.proceedToCart();
 
     // Verify URL 
     await expect(page).toHaveURL(/cart.html/);
