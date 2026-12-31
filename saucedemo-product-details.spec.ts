@@ -95,7 +95,7 @@ test('Verify adding a product to cart from product details page', async ({ page 
     await cartPage.verifyCartPageDisplayed();
 
     // Verify that Sauce Labs Backpack is present in the cart
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
+    await cartPage.verifyProductName(0, 'Sauce Labs Backpack');
 
 });
 
