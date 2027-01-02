@@ -1,5 +1,4 @@
 import {test, expect} from '@playwright/test';
-import { login } from './helpers/auth';
 import { LoginPage } from './pages/LoginPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
